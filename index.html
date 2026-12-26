@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Royal Pharmacy — Fast Home Delivery</title>
+<meta name="theme-color" content="#0b7a75">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--teal:#0b7a75;--teal2:#0aa39b;--blue:#155e9c;--ink:#17313d;--mut:#647985;--bg:#f3f8f8;--card:#fff;--line:#dce9ea;--amber:#fff3df;--orange:#e67e22;--red:#d93b3b;--green:#159947;--shadow:0 8px 28px rgba(11,80,90,.10)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px 96px}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{max-width:560px;margin:auto;padding:12px 14px 10px;display:flex;align-items:center;gap:11px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;display:grid;place-items:center;font-size:27px;font-weight:800;flex:none}
+.brand{flex:1;min-width:0}.brand h1{font-size:21px;margin:0;line-height:1.1}.brand p{margin:2px 0 0;color:var(--teal);font-weight:700;font-size:13px}
+.role{display:flex;background:#e8f2f2;border-radius:999px;padding:3px}
+.role button{border:0;background:transparent;padding:8px 12px;border-radius:999px;font-weight:700;color:var(--mut);font-size:13px}
+.role button.on{background:var(--teal);color:#fff}
+.hero{background:linear-gradient(135deg,#0b7a75,#155e9c);color:#fff;border-radius:22px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+.hero h2{margin:0 0 5px;font-size:23px}.hero p{margin:0;opacity:.92}
+.search{display:flex;gap:8px;margin:12px 0}
+.search input{flex:1;padding:15px 16px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font-size:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 3px 14px rgba(11,80,90,.05)}
+.bigbtn{width:100%;border:0;border-radius:18px;padding:17px;background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff;font-size:18px;font-weight:800;box-shadow:var(--shadow)}
+.bigbtn small{display:block;font-size:13px;font-weight:600;opacity:.92;margin-top:2px}
+.btn{border:0;border-radius:13px;padding:12px 14px;background:var(--teal);color:#fff;font-weight:750}
+.btn.blue{background:var(--blue)}.btn.light{background:#e9f4f4;color:var(--teal)}.btn.orange{background:var(--orange)}.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.grey{background:#edf2f3;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:9px}.row>*{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 3px;text-align:center;font-size:11px;font-weight:700;color:var(--ink)}
+.cat span{display:block;font-size:23px;margin-bottom:4px}.cat.on{border-color:var(--teal);background:#e7f6f5;color:var(--teal)}
+h3.sec{margin:20px 2px 4px;font-size:18px}
+.med{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px;margin:9px 0}
+.med .ic{width:48px;height:48px;border-radius:14px;background:#e7f6f5;display:grid;place-items:center;font-size:24px;flex:none}
+.med .inf{flex:1;min-width:0}.med b{display:block}.med small{color:var(--mut)}.price{font-weight:800;color:var(--teal)}
+.qty{display:flex;align-items:center;gap:7px}.qty button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:19px;font-weight:800;color:var(--teal)}
+label.f{display:block;font-weight:700;margin:13px 0 6px}
+input.t,textarea.t,select.t{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.pay{display:grid;gap:9px;margin:8px 0}
+.pay label{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;font-weight:700}
+.pay label:has(input:checked){border-color:var(--teal);background:#eaf7f6}
+.pay small{display:block;color:var(--mut);font-weight:500;margin-top:2px}.pay input{width:21px;height:21px;accent-color:var(--teal);flex:none}
+.seg{display:flex;background:#e8f2f2;border-radius:14px;padding:4px;margin:8px 0}
+.seg button{flex:1;border:0;background:transparent;padding:11px;border-radius:11px;font-weight:800;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--teal);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800;background:#e9f4f4;color:var(--teal)}
+.badge.new{background:#ffe3e3;color:var(--red)}.badge.ok{background:#e2f6e8;color:var(--green)}.badge.warn{background:var(--amber);color:#9a5b00}.badge.blue{background:#e3eff9;color:var(--blue)}
+.order{background:#fff;border:1px solid var(--line);border-radius:19px;padding:15px;margin:11px 0}
+.order .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.mut{color:var(--mut);font-size:14px}.items{margin:9px 0;padding-left:19px;color:#35505c}
+.track{display:flex;align-items:flex-start;margin:15px 0 5px}
+.step{flex:1;text-align:center;font-size:10.5px;color:var(--mut);position:relative;font-weight:700}
+.step i{display:block;width:23px;height:23px;margin:0 auto 4px;border-radius:50%;background:#dfe9eb;color:#fff;line-height:23px;font-style:normal;position:relative;z-index:1}
+.step:before{content:"";position:absolute;top:11px;left:-50%;width:100%;height:3px;background:#dfe9eb}
+.step:first-child:before{display:none}
+.step.done{color:var(--teal)}.step.done i{background:var(--teal)}.step.done:before{background:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px;text-align:center}.stat small{color:var(--mut);font-weight:700}.stat b{display:block;font-size:22px;margin-top:3px}
+.alertbox{background:var(--amber);border:1.5px solid #f2c879;border-radius:17px;padding:14px;margin:11px 0}
+.alertbox.red{background:#ffe9e9;border-color:#f3a6a6}
+#orderAlert{display:none;position:sticky;top:74px;z-index:35;background:var(--red);color:#fff;border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 10px 30px rgba(217,59,59,.35)}
+#orderAlert.show{display:block;animation:pulse .8s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.018);box-shadow:0 10px 38px rgba(217,59,59,.65)}}
+#dispatchBanner{display:none;background:#e2f6e8;border:2px solid #7bd79a;border-radius:18px;padding:16px;margin:13px 0}
+#dispatchBanner.show{display:block}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+.navin{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.navin button{border:0;background:transparent;color:var(--mut);font-size:11px;font-weight:750;padding:5px 1px;border-radius:12px;position:relative}
+.navin button span{display:block;font-size:21px;line-height:1.15}.navin button.on{color:var(--teal);background:#eaf7f6}
+.dot{position:absolute;top:2px;right:calc(50% - 19px);background:var(--red);color:#fff;border-radius:999px;min-width:19px;height:19px;line-height:19px;font-size:11px;padding:0 5px}
+.page{display:none}.page.on{display:block}
+.modal{display:none;position:fixed;inset:0;z-index:80;background:rgba(10,35,45,.58);padding:18px;align-items:center;justify-content:center}
+.modal.show{display:flex}.mbox{background:#fff;border-radius:22px;padding:20px;width:100%;max-width:480px;max-height:88vh;overflow:auto}
+.mbox h3{margin-top:0}.mbox img{width:100%;border-radius:14px}
+#toast{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:90;background:#17313d;color:#fff;padding:13px 18px;border-radius:999px;font-weight:700;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.switch{position:relative;width:52px;height:30px;flex:none}.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#cfdcde;border-radius:999px;transition:.2s}.slider:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:var(--teal)}.switch input:checked + .slider:before{transform:translateX(22px)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}
+.wa{background:#25d366!important;color:#fff!important}
+.empty{text-align:center;color:var(--mut);padding:28px 12px}
+.rxprev{width:100%;max-height:240px;object-fit:contain;border-radius:15px;border:1px solid var(--line);margin-top:10px;display:none}
+@media(min-width:700px){.wrap{max-width:640px}.hbar,.navin{max-width:640px}}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+<div class="logo">✚</div>
+<div class="brand"><h1>Royal Pharmacy</h1><p>Fast Home Delivery</p></div>
+<div class="role"><button id="roleCust" class="on" onclick="setRole('customer')">Customer</button><button id="roleChem" onclick="setRole('chemist')">Chemist</button></div>
+</div></header>
+
+<div class="wrap">
+<div id="orderAlert"></div>
+<div id="dispatchBanner"></div>
+
+<!-- CUSTOMER -->
+<section id="viewCustomer">
+ <div class="page on" id="c-home">
+  <div class="hero"><h2>Namaste 🙏</h2><p id="helloTxt">Dawai ghar baithe mangwayein — prescription bhejein ya dawa search karein.</p></div>
+  <button class="bigbtn" onclick="document.getElementById('rxFile').click()">📷 UPLOAD PRESCRIPTION<small>Parchi ki photo kheencho aur order karo</small></button>
+  <input type="file" id="rxFile" accept="image/*" hidden onchange="onRx(event)">
+  <img id="rxPreview" class="rxprev" alt="Prescription preview">
+  <div class="row" style="margin-top:11px">
+    <button class="btn light" onclick="repeatLast()">↻ Repeat Last Order</button>
+    <a class="btn light" style="text-align:center;text-decoration:none" href="tel:+918929306090">📞 Call Store</a>
+    <a class="btn wa" style="text-align:center;text-decoration:none" href="https://wa.me/918929306090?text=Namaste%20Royal%20Pharmacy%2C%20mujhe%20dawai%20chahiye" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <div class="search"><input id="searchBox" placeholder="🔍 Dawa search karein… jaise Paracetamol" oninput="renderMeds()"></div>
+  <div class="cats" id="cats"></div>
+  <div class="card" style="background:#eaf7f6">
+    <b>BP &amp; Sugar Patients</b>
+    <p class="mut" style="margin:5px 0 11px">Har mahine automatic refill reminder — dawa khatm hone se pehle yaad dilayenge.</p>
+    <button class="btn" onclick="goCust('refill')">Monthly Refill Set Karein</button>
+  </div>
+  <h3 class="sec">Dawaiyaan</h3>
+  <div id="medList"></div>
+ </div>
+
+ <div class="page" id="c-cart">
+  <h3 class="sec">🛒 Cart / Checkout</h3>
+  <div id="cartList"></div>
+  <div class="card">
+    <b>Delivery ya Pickup?</b>
+    <div class="seg"><button id="segDel" class="on" onclick="setFulfil('Delivery')">🚚 Home Delivery</button><button id="segPick" onclick="setFulfil('Pickup')">🏪 Store Pickup</button></div>
+    <label class="f">Aapka Naam</label><input class="t" id="coName" placeholder="Poora naam">
+    <label class="f">Mobile Number</label><input class="t" id="coMobile" inputmode="tel" maxlength="10" placeholder="10 digit mobile">
+    <label class="f">Address (Delivery ke liye)</label><textarea class="t" id="coAddr" rows="2" placeholder="Ghar no, gali, area, landmark"></textarea>
+    <label class="f">Note (optional)</label><input class="t" id="coNote" placeholder="Koi khaas baat…">
+  </div>
+  <div class="card">
+    <b>💳 Payment Options</b>
+    <div class="pay" id="payOpts">
+      <label><input type="radio" name="pay" value="UPI on Delivery" checked><span>UPI on Delivery<small>Dawa milne par UPI / QR se payment karein</small></span></label>
+      <label><input type="radio" name="pay" value="Cash on Delivery"><span>Cash on Delivery<small>Dawa milne par cash dein</small></span></label>
+      <label><input type="radio" name="pay" value="Pay at Store"><span>Pay at Store<small>Pickup ke samay dukaan par payment</small></span></label>
+      <label><input type="radio" name="pay" value="Udhar (Regular Customer)"><span>Udhar — Regular Customer<small>Khate me likh dein, baad me hisaab</small></span></label>
+    </div>
+    <p class="mut">Bill dukaan se confirm hoga. Prescription wali dawa bina valid prescription nahi di jayegi.</p>
+  </div>
+  <div class="card" id="cartTotal"></div>
+  <button class="bigbtn" onclick="placeOrder()">✅ Order Place Karein</button>
+  <button class="btn wa" style="width:100%;margin-top:10px;padding:15px" onclick="orderOnWhatsApp()">WhatsApp par Order Bhejein</button>
+ </div>
+
+ <div class="page" id="c-orders">
+  <h3 class="sec">📦 My Orders — Order History</h3>
+  <div id="historyList"></div>
+ </div>
+
+ <div class="page" id="c-refill">
+  <h3 class="sec">⏰ Monthly Refill Reminder</h3>
+  <div class="card">
+    <p class="mut" style="margin-top:0">BP, Sugar, Thyroid ki dawa har 25–28 din me khatm hoti hai. Reminder set karein, hum samay par yaad dilayenge.</p>
+    <label class="f">Dawa ka naam</label><input class="t" id="rfMed" placeholder="jaise Metformin 500mg">
+    <label class="f">Har kitne din me chahiye?</label>
+    <select class="t" id="rfDays"><option>25</option><option selected>28</option><option>30</option></select>
+    <label class="f">Agli refill date</label><input class="t" type="date" id="rfDate">
+    <button class="bigbtn" style="margin-top:16px" onclick="saveRefill()">Reminder Set Karein</button>
+  </div>
+  <div id="refillList"></div>
+ </div>
+
+ <div class="page" id="c-profile">
+  <h3 class="sec">👤 Mera Account</h3>
+  <div id="profileBox"></div>
+  <div class="card">
+    <b>Royal Pharmacy se sampark</b>
+    <p class="mut">Call / WhatsApp: +91 89293 06090</p>
+    <div class="row">
+      <a class="btn light" style="text-align:center;text-decoration:none" href="tel:+918929306090">📞 Call</a>
+      <a class="btn wa" style="text-align:center;text-decoration:none" href="https://wa.me/918929306090" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+ </div>
+</section>
+
+<!-- CHEMIST -->
+<section id="viewChemist" style="display:none">
+ <div class="page on" id="k-orders">
+  <h3 class="sec">🧑‍⚕️ Chemist Dashboard — Royal Pharmacy</h3>
+  <div class="stats">
+    <div class="stat"><small>New Orders</small><b id="stNew">0</b></div>
+    <div class="stat"><small>Pending Bills</small><b id="stPending">0</b></div>
+    <div class="stat"><small>Today Sales</small><b id="stSales">₹0</b></div>
+  </div>
+  <div class="alertbox red"><b>⚠ Expiry Alert:</b> 12 medicines 30 din ke andar expire hongi — supplier return / pehle bechne ki list Stock tab me hai.</div>
+  <div class="alertbox"><b>📦 Low Stock:</b> Paracetamol 650, ORS, Cetirizine kam bache hain — order list Stock tab me taiyaar hai.</div>
+  <div class="seg" id="orderFilter">
+    <button class="on" onclick="setFilter('All',this)">All Orders</button>
+    <button onclick="setFilter('New',this)">New</button>
+    <button onclick="setFilter('Dispatched',this)">Dispatched</button>
+    <button onclick="setFilter('Delivered',this)">Delivered</button>
+  </div>
+  <div id="chemOrders"></div>
+ </div>
+
+ <div class="page" id="k-reminders">
+  <h3 class="sec">🔔 Refill Reminders</h3>
+  <div id="chemReminders"></div>
+ </div>
+
+ <div class="page" id="k-customers">
+  <h3 class="sec">👥 Customers &amp; Udhar Khata</h3>
+  <div class="card"><b>Udhar Khata</b><div id="khataList"></div>
+    <label class="f">Naya udhar jodein — Customer naam</label><input class="t" id="khName" placeholder="Naam">
+    <label class="f">Rakam (₹)</label><input class="t" id="khAmt" inputmode="numeric" placeholder="500">
+    <button class="btn" style="width:100%;margin-top:13px" onclick="addKhata()">Khate me Jodein</button>
+  </div>
+  <div class="card"><b>Customer History</b><div id="custList"></div></div>
+ </div>
+
+ <div class="page" id="k-stock">
+  <h3 class="sec">📦 Stock, Expiry &amp; Supplier Order</h3>
+  <div class="card"><b>Expiry — pehle ye nikalein</b>
+    <table><tr><th>Dawa</th><th>Expiry</th><th>Qty</th></tr>
+    <tr><td>Amoxicillin 250mg</td><td>18 din</td><td>14 strip</td></tr>
+    <tr><td>Cough Syrup 100ml</td><td>24 din</td><td>9 bottle</td></tr>
+    <tr><td>Vitamin D3</td><td>29 din</td><td>22 strip</td></tr></table>
+  </div>
+  <div class="card"><b>Low Stock — Supplier Order List</b>
+    <table><tr><th>Dawa</th><th>Bacha</th><th>Order</th></tr>
+    <tr><td>Paracetamol 650mg</td><td>6 strip</td><td>100 strip</td></tr>
+    <tr><td>ORS Powder</td><td>11 packet</td><td>200 packet</td></tr>
+    <tr><td>Cetirizine 10mg</td><td>4 strip</td><td>50 strip</td></tr></table>
+    <a class="btn wa" style="display:block;text-align:center;text-decoration:none;margin-top:13px" target="_blank" rel="noopener" href="https://wa.me/918929306090?text=Royal%20Pharmacy%20supplier%20order%20list%20taiyaar%20hai">WhatsApp par List Bhejein</a>
+  </div>
+  <div class="card"><b>Dawa In Stock / Out of Stock</b><div id="stockList"></div></div>
+ </div>
+</section>
+</div>
+
+<nav class="bottom"><div class="navin" id="bottomNav"></div></nav>
+
+<div class="modal" id="loginModal"><div class="mbox">
+<h3>👤 Customer Login</h3>
+<p class="mut">Naam aur mobile number daliye. Order history isi number se dikhegi.</p>
+<label class="f">Naam</label><input class="t" id="liName" placeholder="Aapka naam">
+<label class="f">Mobile Number</label><input class="t" id="liMobile" inputmode="tel" maxlength="10" placeholder="10 digit mobile">
+<button class="bigbtn" style="margin-top:16px" onclick="doLogin()">Login Karein</button>
+<button class="btn grey" style="width:100%;margin-top:9px" onclick="closeModal('loginModal')">Baad me</button>
+</div></div>
+
+<div class="modal" id="rxModal"><div class="mbox">
+<h3>Prescription</h3><div id="rxModalBody"></div>
+<button class="btn grey" style="width:100%;margin-top:13px" onclick="closeModal('rxModal')">Band Karein</button>
+</div></div>
+
+<div class="modal" id="billModal"><div class="mbox">
+<h3>Bill Bhejein</h3>
+<p class="mut">Bill ki kul rakam daliye. Customer ko bill aur payment option dikhega.</p>
+<label class="f">Bill Amount (₹)</label><input class="t" id="billAmt" inputmode="numeric" placeholder="320">
+<button class="bigbtn" style="margin-top:15px" onclick="confirmBill()">Bill Confirm Karein</button>
+<button class="btn grey" style="width:100%;margin-top:9px" onclick="closeModal('billModal')">Cancel</button>
+</div></div>
+
+<div id="toast"></div>
+<script>
+"use strict";
+var WA="918929306090";
+var MEDS=[
+{id:1,name:"Paracetamol 650mg",sub:"Bukhar / dard • 15 tablet strip",price:32,cat:"All Medicines",icon:"💊"},
+{id:2,name:"Cetirizine 10mg",sub:"Allergy / sardi • 10 tablet",price:28,cat:"All Medicines",icon:"🤧"},
+{id:3,name:"ORS Powder",sub:"Dehydration • 21.8g packet",price:22,cat:"All Medicines",icon:"🥤"},
+{id:4,name:"Metformin 500mg",sub:"Sugar / Diabetes • 20 tablet",price:45,cat:"Diabetes",icon:"🩸"},
+{id:5,name:"Glucometer Strips (50)",sub:"Sugar test strips",price:649,cat:"Diabetes",icon:"📟"},
+{id:6,name:"Telmisartan 40mg",sub:"BP ki dawa • 15 tablet",price:68,cat:"Diabetes",icon:"❤️"},
+{id:7,name:"Baby Diaper (M, 30 pc)",sub:"Baby care",price:399,cat:"Baby Care",icon:"👶"},
+{id:8,name:"Baby Lotion 200ml",sub:"Baby care",price:185,cat:"Baby Care",icon:"🧴"},
+{id:9,name:"Antiseptic Liquid 250ml",sub:"First aid / ghaw safai",price:145,cat:"First Aid",icon:"🩹"},
+{id:10,name:"Bandage + Cotton Combo",sub:"First aid kit",price:99,cat:"First Aid",icon:"🩺"},
+{id:11,name:"Vitamin D3 60K",sub:"Hafta me 1 capsule • 4 pc",price:120,cat:"Personal Care",icon:"☀️"},
+{id:12,name:"Hand Sanitizer 500ml",sub:"Personal care",price:149,cat:"Personal Care",icon:"🧼"},
+{id:13,name:"Digene Gel 200ml",sub:"Acidity / pet",price:135,cat:"All Medicines",icon:"🫙"},
+{id:14,name:"Cough Syrup 100ml",sub:"Khansi",price:95,cat:"All Medicines",icon:"🍯"}
+];
+var CATS=[["All Medicines","💊"],["Baby Care","👶"],["Diabetes","🩸"],["Personal Care","🧴"],["First Aid","🩹"]];
+var state={
+ role:"customer",custPage:"home",chemPage:"orders",cat:"All Medicines",fulfil:"Delivery",filter:"All",
+ customer:load("rp_customer",null),cart:load("rp_cart",{}),orders:load("rp_orders",null),
+ refills:load("rp_refills",[]),khata:load("rp_khata",null),stock:load("rp_stock",{}),
+ rxData:null,alertMuted:false,billOrderId:null
+};
+if(!state.orders){state.orders=[
+ {id:4101,name:"Sunita Sharma",mobile:"98XXXXXXXX",items:[{name:"Metformin 500mg",qty:2,price:45},{name:"Telmisartan 40mg",qty:1,price:68}],total:320,bill:320,payment:"UPI on Delivery",fulfil:"Delivery",address:"Gali 4, Near Mandir",status:"Dispatched",time:Date.now()-3600000,rx:null,note:""},
+ {id:4100,name:"Ramesh Gupta",mobile:"97XXXXXXXX",items:[{name:"Paracetamol 650mg",qty:2,price:32}],total:64,bill:64,payment:"Cash on Delivery",fulfil:"Pickup",address:"",status:"Delivered",time:Date.now()-86400000,rx:null,note:""}
+];save("rp_orders",state.orders);}
+if(!state.khata){state.khata=[{name:"Ramesh Gupta",amt:450,days:6},{name:"Sunita Sharma",amt:320,days:2}];save("rp_khata",state.khata);}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},3200)}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function openModal(id){document.getElementById(id).classList.add("show")}
+
+/* ---------- Navigation ---------- */
+function setRole(r){state.role=r;
+ document.getElementById("roleCust").classList.toggle("on",r==="customer");
+ document.getElementById("roleChem").classList.toggle("on",r==="chemist");
+ document.getElementById("viewCustomer").style.display=r==="customer"?"block":"none";
+ document.getElementById("viewChemist").style.display=r==="chemist"?"block":"none";
+ renderNav();renderAll();window.scrollTo(0,0);
+ if(r==="chemist")startAlert();else stopAlertSound();
+}
+function goCust(p){state.custPage=p;["home","cart","orders","refill","profile"].forEach(function(x){document.getElementById("c-"+x).classList.toggle("on",x===p)});renderNav();renderAll();window.scrollTo(0,0)}
+function goChem(p){state.chemPage=p;["orders","reminders","customers","stock"].forEach(function(x){document.getElementById("k-"+x).classList.toggle("on",x===p)});renderNav();renderAll();window.scrollTo(0,0)}
+function cartCount(){return Object.values(state.cart).reduce(function(a,b){return a+b},0)}
+function newCount(){return state.orders.filter(function(o){return o.status==="New"}).length}
+function renderNav(){
+ var n=document.getElementById("bottomNav");
+ if(state.role==="customer"){
+  var items=[["home","🏠","Home"],["cart","🛒","Cart"],["orders","📦","My Orders"],["refill","⏰","Refill"],["profile","👤","Profile"]];
+  n.innerHTML=items.map(function(i){var badge=i[0]==="cart"&&cartCount()?'<span class="dot">'+cartCount()+'</span>':"";
+   return '<button class="'+(state.custPage===i[0]?"on":"")+'" onclick="goCust(\''+i[0]+'\')">'+badge+'<span>'+i[1]+'</span>'+i[2]+'</button>'}).join("");
+ }else{
+  var items2=[["orders","📋","Orders"],["reminders","🔔","Reminders"],["customers","👥","Customers"],["stock","📦","Stock"]];
+  n.style.gridTemplateColumns="repeat(4,1fr)";
+  n.innerHTML=items2.map(function(i){var badge=i[0]==="orders"&&newCount()?'<span class="dot">'+newCount()+'</span>':"";
+   return '<button class="'+(state.chemPage===i[0]?"on":"")+'" onclick="goChem(\''+i[0]+'\')">'+badge+'<span>'+i[1]+'</span>'+i[2]+'</button>'}).join("");
+  return;
+ }
+ n.style.gridTemplateColumns="repeat(5,1fr)";
+}
+
+/* ---------- Customer: medicines & cart ---------- */
+function renderCats(){document.getElementById("cats").innerHTML=CATS.map(function(c){
+ return '<button class="cat '+(state.cat===c[0]?"on":"")+'" onclick="state.cat=\''+c[0]+'\';renderCats();renderMeds()"><span>'+c[1]+'</span>'+c[0]+'</button>'}).join("")}
+function inStock(id){return state.stock[id]!==false}
+function renderMeds(){
+ var q=(document.getElementById("searchBox").value||"").toLowerCase();
+ var list=MEDS.filter(function(m){return (state.cat==="All Medicines"||m.cat===state.cat)&&(m.name.toLowerCase().indexOf(q)>-1||m.sub.toLowerCase().indexOf(q)>-1)});
+ document.getElementById("medList").innerHTML=list.length?list.map(function(m){
+  var qty=state.cart[m.id]||0,stock=inStock(m.id);
+  var ctrl=!stock?'<span class="badge new">Out of Stock</span>':
+   qty?'<div class="qty"><button onclick="chgQty('+m.id+',-1)">−</button><b>'+qty+'</b><button onclick="chgQty('+m.id+',1)">+</button></div>'
+      :'<button class="btn" onclick="chgQty('+m.id+',1)">Add +</button>';
+  return '<div class="med"><div class="ic">'+m.icon+'</div><div class="inf"><b>'+esc(m.name)+'</b><small>'+esc(m.sub)+'</small><div class="price">'+money(m.price)+'</div></div>'+ctrl+'</div>';
+ }).join(""):'<div class="empty">Ye dawa nahi mili. WhatsApp par poochhein — <a href="https://wa.me/'+WA+'" target="_blank">+91 89293 06090</a></div>';
+}
+function chgQty(id,d){state.cart[id]=(state.cart[id]||0)+d;if(state.cart[id]<=0)delete state.cart[id];save("rp_cart",state.cart);renderMeds();renderCart();renderNav()}
+function cartItems(){return Object.keys(state.cart).map(function(id){var m=MEDS.find(function(x){return x.id==id});return m?{id:m.id,name:m.name,price:m.price,qty:state.cart[id]}:null}).filter(Boolean)}
+function cartTotal(){return cartItems().reduce(function(a,i){return a+i.price*i.qty},0)}
+function setFulfil(f){state.fulfil=f;document.getElementById("segDel").classList.toggle("on",f==="Delivery");document.getElementById("segPick").classList.toggle("on",f==="Pickup");renderCart()}
+function renderCart(){
+ var items=cartItems(),box=document.getElementById("cartList");
+ if(!items.length&&!state.rxData){box.innerHTML='<div class="empty">🛒 Cart khali hai.<br>Home se dawa add karein ya prescription upload karein.</div>'}
+ else{
+  box.innerHTML=items.map(function(i){return '<div class="med"><div class="ic">💊</div><div class="inf"><b>'+esc(i.name)+'</b><small>'+money(i.price)+' × '+i.qty+'</small></div><div class="qty"><button onclick="chgQty('+i.id+',-1)">−</button><b>'+i.qty+'</b><button onclick="chgQty('+i.id+',1)">+</button></div></div>'}).join("")
+   +(state.rxData?'<div class="card">📷 <b>Prescription lagi hai</b><p class="mut">Dukaan parchi dekh kar bill banayegi.</p><img src="'+state.rxData+'" style="width:100%;border-radius:13px"></div>':"");
+ }
+ var del=state.fulfil==="Delivery"?(cartTotal()>=299||cartTotal()===0?0:30):0;
+ document.getElementById("cartTotal").innerHTML='<b>Bill Summary</b><table>'
+  +'<tr><td>Dawa ka kul</td><td style="text-align:right">'+money(cartTotal())+'</td></tr>'
+  +'<tr><td>Delivery '+(del===0&&state.fulfil==="Delivery"?"(₹299+ par muft)":"")+'</td><td style="text-align:right">'+(state.fulfil==="Pickup"?"Pickup":money(del))+'</td></tr>'
+  +'<tr><td><b>Kul (lagbhag)</b></td><td style="text-align:right"><b>'+money(cartTotal()+del)+'</b></td></tr></table>'
+  +'<p class="mut">Final bill dukaan confirm karegi.</p>';
+ if(state.customer){document.getElementById("coName").value=state.customer.name;document.getElementById("coMobile").value=state.customer.mobile}
+}
+function onRx(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){state.rxData=r.result;var p=document.getElementById("rxPreview");p.src=r.result;p.style.display="block";
+  toast("Prescription lag gayi ✅ Ab Cart me jaakar order karein");renderCart()};
+ r.readAsDataURL(f)}
+function repeatLast(){
+ var mine=myOrders();if(!mine.length){toast("Pehla order abhi nahi hai");return}
+ mine[0].items.forEach(function(i){var m=MEDS.find(function(x){return x.name===i.name});if(m)state.cart[m.id]=(state.cart[m.id]||0)+i.qty});
+ save("rp_cart",state.cart);toast("Purana order cart me aa gaya ✅");goCust("cart");
+}
+function selectedPay(){var r=document.querySelector('input[name="pay"]:checked');return r?r.value:"UPI on Delivery"}
+function placeOrder(){
+ var name=document.getElementById("coName").value.trim(),mob=document.getElementById("coMobile").value.trim(),
+     addr=document.getElementById("coAddr").value.trim(),note=document.getElementById("coNote").value.trim();
+ if(!cartItems().length&&!state.rxData){toast("Pehle dawa add karein ya prescription upload karein");return}
+ if(name.length<2){toast("Apna naam daliye");return}
+ if(!/^[6-9]\d{9}$/.test(mob)){toast("Sahi 10 digit mobile number daliye");return}
+ if(state.fulfil==="Delivery"&&addr.length<8){toast("Delivery ka poora address daliye");return}
+ if(!state.customer){state.customer={name:name,mobile:mob};save("rp_customer",state.customer)}
+ var del=state.fulfil==="Delivery"?(cartTotal()>=299?0:30):0;
+ var order={id:4102+state.orders.length,name:name,mobile:mob,items:cartItems(),total:cartTotal()+del,bill:null,
+  payment:selectedPay(),fulfil:state.fulfil,address:addr,status:"New",time:Date.now(),rx:state.rxData,note:note};
+ state.orders.unshift(order);save("rp_orders",state.orders);
+ state.cart={};state.rxData=null;save("rp_cart",state.cart);
+ document.getElementById("rxPreview").style.display="none";
+ toast("Order mil gaya ✅ Royal Pharmacy jald confirm karegi");
+ goCust("orders");
+}
+function orderOnWhatsApp(){
+ var items=cartItems(),lines=items.map(function(i){return "• "+i.name+" × "+i.qty+" — "+money(i.price*i.qty)});
+ var msg="Namaste Royal Pharmacy, mera order:\n"+(lines.join("\n")||"Prescription bhej raha/rahi hoon")
+  +"\nKul lagbhag: "+money(cartTotal())+"\nPayment: "+selectedPay()+"\n"+state.fulfil;
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+}
+
+/* ---------- Orders & history ---------- */
+var STEPS=["New","Accepted","Packed","Dispatched","Delivered"];
+var STEP_LABEL={New:"Order Mila",Accepted:"Accept Hua",Packed:"Pack Hua",Dispatched:"Dispatch",Delivered:"Mil Gaya"};
+function tracker(status){var idx=STEPS.indexOf(status);
+ return '<div class="track">'+STEPS.map(function(s,i){return '<div class="step '+(i<=idx?"done":"")+'"><i>'+(i<=idx?"✓":i+1)+'</i>'+STEP_LABEL[s]+'</div>'}).join("")+"</div>"}
+function statusBadge(s){var c=s==="New"?"new":s==="Delivered"?"ok":s==="Dispatched"?"blue":"warn";return '<span class="badge '+c+'">'+STEP_LABEL[s]+'</span>'}
+function myOrders(){if(!state.customer)return state.orders.slice();
+ return state.orders.filter(function(o){return o.mobile===state.customer.mobile})}
+function orderCard(o,chemist){
+ var items=o.items.length?'<ul class="items">'+o.items.map(function(i){return "<li>"+esc(i.name)+" × "+i.qty+" — "+money(i.price*i.qty)+"</li>"}).join("")+"</ul>"
+   :'<p class="mut">📷 Prescription se order — parchi dekh kar bill banega.</p>';
+ var amt=o.bill!=null?money(o.bill):money(o.total)+" (lagbhag)";
+ var head='<div class="top"><div><b>Order #'+o.id+(chemist?" • "+esc(o.name):"")+'</b><div class="mut">'+new Date(o.time).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+' • '+esc(o.fulfil)+'</div></div>'+statusBadge(o.status)+'</div>';
+ var meta='<p class="mut" style="margin:6px 0">💳 '+esc(o.payment)+' • Kul: <b>'+amt+'</b>'+(o.bill!=null?' • <span class="badge warn">Bill Confirm</span>':"")
+   +(chemist?'<br>📱 '+esc(o.mobile)+(o.address?'<br>🏠 '+esc(o.address):""):"")+(o.note?'<br>📝 '+esc(o.note):"")+'</p>';
+ var actions="";
+ if(chemist){
+  actions='<div class="row" style="flex-wrap:wrap">'
+   +(o.rx?'<button class="btn blue" onclick="viewRx('+o.id+')">📷 View Prescription</button>':"")
+   +'<button class="btn light" onclick="openBill('+o.id+')">₹ Send Bill</button>'
+   +(o.status==="New"?'<button class="btn green" onclick="setStatus('+o.id+',\'Accepted\')">✅ Accept Order</button>':"")
+   +(o.status==="Accepted"?'<button class="btn orange" onclick="setStatus('+o.id+',\'Packed\')">📦 Mark Packed</button>':"")
+   +(o.status==="Packed"?'<button class="btn blue" onclick="setStatus('+o.id+',\'Dispatched\')">🚚 Dispatch</button>':"")
+   +(o.status==="Dispatched"?'<button class="btn green" onclick="setStatus('+o.id+',\'Delivered\')">✔ Delivered</button>':"")
+   +'</div>'
+   +(o.status==="Dispatched"?'<a class="btn wa" style="display:block;text-align:center;text-decoration:none;margin-top:9px" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Namaste "+o.name+" ji, aapka Royal Pharmacy order #"+o.id+" dispatch ho gaya hai. Bill: "+amt+". Payment: "+o.payment+". Dhanyavaad!")+'">WhatsApp se Customer ko Batayein</a>':"");
+ }else{
+  actions='<div class="row"><a class="btn wa" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Namaste Royal Pharmacy, mere order #"+o.id+" ke baare me poochhna hai.")+'">WhatsApp</a>'
+   +'<a class="btn light" style="text-align:center;text-decoration:none" href="tel:+918929306090">📞 Call Store</a></div>';
+ }
+ return '<div class="order">'+head+items+meta+tracker(o.status)+actions+'</div>';
+}
+function renderHistory(){
+ var list=myOrders(),box=document.getElementById("historyList");
+ if(!state.customer)box.innerHTML='<div class="alertbox"><b>Login karein</b> — order history aapke mobile number se dikhegi. <button class="btn" style="margin-top:9px" onclick="openModal(\'loginModal\')">Login</button></div>';
+ else box.innerHTML="";
+ box.innerHTML+=list.length?list.map(function(o){return orderCard(o,false)}).join("")
+  :'<div class="empty">Abhi koi order nahi hai.<br>Home se pehla order karein.</div>';
+}
+function renderDispatchBanner(){
+ var b=document.getElementById("dispatchBanner");
+ var d=myOrders().find(function(o){return o.status==="Dispatched"});
+ if(d&&state.role==="customer"){b.className="show";b.innerHTML='<b style="font-size:18px">🚚 Aapka order dispatch ho gaya!</b><p style="margin:6px 0">Order #'+d.id+' nikal chuka hai, jald aapke paas pahunchega. Payment: '+esc(d.payment)+' • Bill: '+money(d.bill!=null?d.bill:d.total)+'</p><button class="btn green" onclick="goCust(\'orders\')">Order Dekhein</button>'}
+ else{b.className="";b.innerHTML=""}
+}
+
+/* ---------- Login / profile / refill ---------- */
+function doLogin(){
+ var name=document.getElementById("liName").value.trim(),mob=document.getElementById("liMobile").value.trim();
+ if(name.length<2){toast("Naam daliye");return}
+ if(!/^[6-9]\d{9}$/.test(mob)){toast("Sahi 10 digit mobile daliye");return}
+ state.customer={name:name,mobile:mob};save("rp_customer",state.customer);
+ closeModal("loginModal");toast("Login ho gaya ✅ Namaste "+name);renderAll();
+}
+function logout(){state.customer=null;localStorage.removeItem("rp_customer");toast("Logout ho gaya");renderAll()}
+function renderProfile(){
+ var box=document.getElementById("profileBox");
+ document.getElementById("helloTxt").textContent=state.customer
+  ?"Namaste "+state.customer.name+" ji 🙏 Dawai ghar baithe mangwayein."
+  :"Dawai ghar baithe mangwayein — prescription bhejein ya dawa search karein.";
+ if(state.customer){
+  box.innerHTML='<div class="card"><b style="font-size:19px">'+esc(state.customer.name)+'</b><p class="mut">📱 +91 '+esc(state.customer.mobile)+'<br>Kul order: '+myOrders().length+'</p>'
+   +'<div class="row"><button class="btn light" onclick="goCust(\'orders\')">Order History</button><button class="btn grey" onclick="logout()">Logout</button></div></div>';
+ }else{
+  box.innerHTML='<div class="card"><b>Login karein</b><p class="mut">Naam aur mobile se login karein — order history, refill reminder aur repeat order aasan hoga.</p><button class="bigbtn" onclick="openModal(\'loginModal\')">👤 Customer Login</button></div>';
+ }
+}
+function saveRefill(){
+ var med=document.getElementById("rfMed").value.trim(),days=document.getElementById("rfDays").value,date=document.getElementById("rfDate").value;
+ if(!med){toast("Dawa ka naam daliye");return}
+ if(!date){var d=new Date();d.setDate(d.getDate()+Number(days));date=d.toISOString().slice(0,10)}
+ state.refills.unshift({med:med,days:days,date:date,name:state.customer?state.customer.name:"Customer",mobile:state.customer?state.customer.mobile:""});
+ save("rp_refills",state.refills);toast("Refill reminder set ho gaya ✅");renderAll();
+}
+function renderRefills(){
+ var html=state.refills.length?state.refills.map(function(r){
+  return '<div class="card"><b>💊 '+esc(r.med)+'</b><p class="mut">Har '+esc(r.days)+' din • Agli date: '+esc(r.date)+'</p>'
+   +'<a class="btn wa" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Namaste Royal Pharmacy, meri refill dawa chahiye: "+r.med)+ '">WhatsApp par Refill Mangwayein</a></div>'}).join("")
+  :'<div class="empty">Abhi koi refill reminder nahi hai.</div>';
+ document.getElementById("refillList").innerHTML=html;
+ var due=[{name:"Sunita Sharma",med:"Metformin 500mg",when:"Aaj due"},{name:"Ramesh Gupta",med:"Telmisartan 40mg",when:"Kal due"}]
+  .concat(state.refills.map(function(r){return{name:r.name,med:r.med,when:"Date: "+r.date}}));
+ document.getElementById("chemReminders").innerHTML='<div class="alertbox"><b>🔔 '+due.length+' repeat refills due hain</b></div>'
+  +due.map(function(r){return '<div class="card"><b>'+esc(r.name)+'</b><p class="mut">💊 '+esc(r.med)+' • '+esc(r.when)+'</p>'
+   +'<a class="btn wa" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Namaste "+r.name+" ji, Royal Pharmacy se reminder — aapki "+r.med+" refill ka samay ho gaya hai. Order karein?")+'">WhatsApp Reminder Bhejein</a></div>'}).join("");
+}
+
+/* ---------- Chemist ---------- */
+function setFilter(f,btn){state.filter=f;Array.prototype.forEach.call(document.querySelectorAll("#orderFilter button"),function(b){b.classList.remove("on")});btn.classList.add("on");renderChemOrders()}
+function renderChemOrders(){
+ var today=new Date().toDateString();
+ document.getElementById("stNew").textContent=newCount();
+ document.getElementById("stPending").textContent=state.orders.filter(function(o){return o.bill==null&&o.status!=="Delivered"}).length;
+ document.getElementById("stSales").textContent=money(state.orders.filter(function(o){return new Date(o.time).toDateString()===today})
+   .reduce(function(a,o){return a+(o.bill!=null?o.bill:o.total)},0));
+ var list=state.orders.filter(function(o){return state.filter==="All"||o.status===state.filter});
+ document.getElementById("chemOrders").innerHTML=list.length?list.map(function(o){return orderCard(o,true)}).join("")
+  :'<div class="empty">Is halat me koi order nahi hai.</div>';
+ renderAlert();
+}
+function setStatus(id,status){
+ var o=state.orders.find(function(x){return x.id===id});if(!o)return;
+ o.status=status;save("rp_orders",state.orders);
+ if(status==="Accepted"){state.alertMuted=false;toast("Order #"+id+" accept ho gaya ✅ Alert band")}
+ if(status==="Dispatched")toast("Order #"+id+" dispatch 🚚 Customer ko notification gaya");
+ if(status==="Delivered")toast("Order #"+id+" delivered ✔");
+ renderAll();
+}
+function viewRx(id){var o=state.orders.find(function(x){return x.id===id});
+ document.getElementById("rxModalBody").innerHTML=o&&o.rx?'<img src="'+o.rx+'" alt="Prescription"><p class="mut">Schedule H/H1 dawa prescription verify karke hi dein.</p>'
+  :'<p class="mut">Is order me prescription photo nahi hai.</p>';
+ openModal("rxModal")}
+function openBill(id){state.billOrderId=id;var o=state.orders.find(function(x){return x.id===id});
+ document.getElementById("billAmt").value=o?Math.round(o.total):"";openModal("billModal")}
+function confirmBill(){var amt=Number(document.getElementById("billAmt").value);
+ if(!(amt>0)){toast("Sahi bill rakam daliye");return}
+ var o=state.orders.find(function(x){return x.id===state.billOrderId});if(o){o.bill=amt;save("rp_orders",state.orders)}
+ closeModal("billModal");toast("Bill confirm ho gaya ✅ Customer ko dikhega");renderAll()}
+function renderCustomers(){
+ document.getElementById("khataList").innerHTML='<table><tr><th>Customer</th><th>Udhar</th><th>Din</th><th></th></tr>'
+  +state.khata.map(function(k,i){return '<tr><td>'+esc(k.name)+'</td><td>'+money(k.amt)+'</td><td>'+k.days+' din</td><td><button class="btn light" onclick="clearKhata('+i+')">Paid</button></td></tr>'}).join("")+"</table>"
+  +'<p class="mut">Kul udhar: <b>'+money(state.khata.reduce(function(a,k){return a+k.amt},0))+'</b></p>';
+ var seen={},rows=[];
+ state.orders.forEach(function(o){if(!seen[o.mobile]){seen[o.mobile]=1;rows.push(o)}});
+ document.getElementById("custList").innerHTML=rows.length?'<table><tr><th>Customer</th><th>Mobile</th><th>Aakhri Order</th></tr>'
+  +rows.map(function(o){return '<tr><td>'+esc(o.name)+'</td><td>'+esc(o.mobile)+'</td><td>#'+o.id+' • '+STEP_LABEL[o.status]+'</td></tr>'}).join("")+"</table>"
+  :'<p class="mut">Abhi customer nahi hain.</p>';
+}
+function addKhata(){var name=document.getElementById("khName").value.trim(),amt=Number(document.getElementById("khAmt").value);
+ if(!name||!(amt>0)){toast("Naam aur rakam daliye");return}
+ state.khata.unshift({name:name,amt:amt,days:0});save("rp_khata",state.khata);
+ document.getElementById("khName").value="";document.getElementById("khAmt").value="";toast("Udhar khate me jud gaya");renderCustomers()}
+function clearKhata(i){state.khata.splice(i,1);save("rp_khata",state.khata);toast("Payment mil gaya ✔");renderCustomers()}
+function renderStock(){
+ document.getElementById("stockList").innerHTML=MEDS.map(function(m){
+  return '<div class="med"><div class="ic">'+m.icon+'</div><div class="inf"><b>'+esc(m.name)+'</b><small>'+money(m.price)+' • '+(inStock(m.id)?"In Stock":"Out of Stock")+'</small></div>'
+   +'<label class="switch"><input type="checkbox" '+(inStock(m.id)?"checked":"")+' onchange="toggleStock('+m.id+',this.checked)"><span class="slider"></span></label></div>'}).join("");
+}
+function toggleStock(id,on){state.stock[id]=on;save("rp_stock",state.stock);renderStock();renderMeds();toast(on?"Dawa In Stock ho gayi":"Dawa Out of Stock ho gayi")}
+
+/* ---------- Ringing order alert ---------- */
+var audioCtx=null,beepTimer=null;
+function beep(){try{
+ if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==="suspended")audioCtx.resume();
+ var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.type="sine";o.frequency.value=880;g.gain.setValueAtTime(.18,audioCtx.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.45);
+ o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.5);
+}catch(e){}}
+function startAlert(){stopAlertSound();
+ if(state.role==="chemist"&&newCount()>0&&!state.alertMuted){beep();beepTimer=setInterval(beep,1400)}}
+function stopAlertSound(){if(beepTimer){clearInterval(beepTimer);beepTimer=null}}
+function muteAlert(){state.alertMuted=true;stopAlertSound();renderAlert();toast("Alert ki awaaz band — banner order accept hone tak rahega")}
+function renderAlert(){
+ var b=document.getElementById("orderAlert"),n=newCount();
+ if(state.role==="chemist"&&n>0){
+  b.className="show";
+  b.innerHTML='<b style="font-size:19px">🔔 NAYA ORDER AAYA HAI! ('+n+')</b>'
+   +'<p style="margin:6px 0">Order accept karne tak ye alert bajta rahega.</p>'
+   +'<div class="row"><button class="btn" style="background:#fff;color:#d93b3b" onclick="goChem(\'orders\')">Order Dekhein / Accept Karein</button>'
+   +'<button class="btn grey" onclick="muteAlert()">🔇 Awaaz Band</button></div>';
+  if(!beepTimer&&!state.alertMuted)startAlert();
+ }else{b.className="";b.innerHTML="";stopAlertSound()}
+}
+document.addEventListener("click",function(){if(state.role==="chemist"&&newCount()>0&&!state.alertMuted&&!beepTimer)startAlert()});
+
+function renderAll(){renderCats();renderMeds();renderCart();renderHistory();renderProfile();renderRefills();
+ renderChemOrders();renderCustomers();renderStock();renderDispatchBanner();renderNav()}
+renderAll();
+</script>
+</body>
+</html>
