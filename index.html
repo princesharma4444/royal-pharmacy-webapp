@@ -62,6 +62,14 @@ input.t,textarea.t,select.t{width:100%;padding:14px;border:1.5px solid var(--lin
 @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.018);box-shadow:0 10px 38px rgba(217,59,59,.65)}}
 #dispatchBanner{display:none;background:#e2f6e8;border:2px solid #7bd79a;border-radius:18px;padding:16px;margin:13px 0}
 #dispatchBanner.show{display:block}
+.subcard{background:linear-gradient(135deg,#eaf7f6,#e3eff9);border:1.5px solid var(--teal);border-radius:19px;padding:16px;margin:13px 0}
+.subcard h3{margin:0 0 8px;font-size:18px}
+.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.subgrid div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px}
+.subgrid small{color:var(--mut);font-weight:700;display:block}.subgrid b{font-size:17px}
+#subStoppedBanner{display:none;background:#fff3df;border:2px solid #f2c879;border-radius:18px;padding:16px;margin:13px 0;text-align:center}
+#subStoppedBanner.show{display:block}
+.bigbtn:disabled{opacity:.55;cursor:not-allowed}
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
 .navin{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
 .navin button{border:0;background:transparent;color:var(--mut);font-size:11px;font-weight:750;padding:5px 1px;border-radius:12px;position:relative}
@@ -102,6 +110,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <div class="wrap">
 <div id="orderAlert"></div>
 <div id="dispatchBanner"></div>
+<div id="subStoppedBanner"></div>
 
 <!-- CUSTOMER -->
 <section id="viewCustomer">
@@ -156,7 +165,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     <p class="mut">The store will confirm your bill. Prescription medicines will not be given without a valid prescription.</p>
   </div>
   <div class="card" id="cartTotal"></div>
-  <button class="bigbtn" onclick="placeOrder()">✅ Place Order</button>
+  <button class="bigbtn" id="placeOrderBtn" onclick="placeOrder()">✅ Place Order</button>
   <button class="btn wa" style="width:100%;margin-top:10px;padding:15px" onclick="orderOnWhatsApp()">Order on WhatsApp</button>
  </div>
 
@@ -204,6 +213,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     <div class="stat"><small>Pending Amount</small><b id="stPending">₹0</b></div>
     <div class="stat"><small>Today Sales</small><b id="stSales">₹0</b></div>
   </div>
+  <div id="subNotice"></div>
+  <div id="subCard"></div>
   <div class="alertbox red"><b>⚠ Expiry Alert:</b> 12 medicines will expire within 30 days — return-to-supplier / sell-first list is in the Stock tab.</div>
   <div class="alertbox"><b>📦 Low Stock:</b> Paracetamol 650, ORS and Cetirizine are running low — the supplier order list is ready in the Stock tab.</div>
   <div class="seg" id="orderFilter">
@@ -319,6 +330,67 @@ state.orders.forEach(function(o){
 save("rp_orders",state.orders);
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+/* ---------- Subscription control (managed by service provider / Prince) ----------
+   Renewal: Prince updates the start/end dates below (and clears/updates the
+   saved "rp_subscription" value in localStorage). The chemist cannot edit
+   these dates in the UI. After End Date there is a 7-day grace period with
+   a renewal reminder; after End Date + 7 days new orders stop, while order
+   history and all existing data remain visible (nothing is deleted). */
+var SUBSCRIPTION_DEFAULTS={start:"28/12/2026",end:"27/12/2027"};
+function getSubscription(){
+ var sub=load("rp_subscription",null);
+ if(!sub||!sub.start||!sub.end){sub={start:SUBSCRIPTION_DEFAULTS.start,end:SUBSCRIPTION_DEFAULTS.end};save("rp_subscription",sub)}
+ return sub;
+}
+function parseSubDate(str){
+ var p=String(str||"").split("/");
+ if(p.length!==3)return null;
+ var d=new Date(Number(p[2]),Number(p[1])-1,Number(p[0]));
+ return isNaN(d.getTime())?null:d;
+}
+function subStatus(){
+ var sub=getSubscription(),end=parseSubDate(sub.end);
+ var today=new Date();today.setHours(0,0,0,0);
+ if(!end)return{sub:sub,state:"active",daysLeft:0,graceLeft:0};
+ var msDay=86400000;
+ var daysLeft=Math.round((end-today)/msDay);
+ if(today<=end)return{sub:sub,state:"active",daysLeft:daysLeft,graceLeft:7};
+ var graceEnd=new Date(end.getTime()+7*msDay);
+ if(today<=graceEnd)return{sub:sub,state:"grace",daysLeft:daysLeft,graceLeft:Math.round((graceEnd-today)/msDay)};
+ return{sub:sub,state:"stopped",daysLeft:daysLeft,graceLeft:0};
+}
+function ordersStopped(){return subStatus().state==="stopped"}
+function renderSubscription(){
+ var st=subStatus(),sub=st.sub;
+ var card=document.getElementById("subCard"),notice=document.getElementById("subNotice"),
+     banner=document.getElementById("subStoppedBanner"),btn=document.getElementById("placeOrderBtn");
+ var statusTxt=st.state==="active"?'<span class="badge ok">Active</span>'
+   :st.state==="grace"?'<span class="badge warn">Expired — Grace Period</span>'
+   :'<span class="badge new">Stopped</span>';
+ if(card)card.innerHTML='<div class="subcard"><h3>📅 Subscription '+statusTxt+'</h3>'
+  +'<div class="subgrid">'
+  +'<div><small>Start Date</small><b>'+esc(sub.start)+'</b></div>'
+  +'<div><small>End Date</small><b>'+esc(sub.end)+'</b></div>'
+  +'<div><small>Days Remaining</small><b>'+(st.state==="active"?st.daysLeft+" days":"0 days")+'</b></div>'
+  +'<div><small>Status</small><b>'+(st.state==="active"?"Active":st.state==="grace"?"Grace Period":"Stopped")+'</b></div>'
+  +'</div><p class="mut" style="margin:0">Subscription is managed by your service provider. Please contact your service provider to renew.</p></div>';
+ if(notice){
+  if(st.state==="grace")notice.innerHTML='<div class="alertbox red"><b>⚠ Subscription expired.</b> '+(st.graceLeft>0?'Please renew within '+st.graceLeft+' day'+(st.graceLeft===1?"":"s")+'.':'Today is the last day of the grace period — please renew today.')+' The app will stop taking new orders after the 7-day grace period.</div>';
+  else if(st.state==="stopped")notice.innerHTML='<div class="alertbox red"><b>⛔ Subscription stopped.</b> New orders are paused. Your order history and data are safe and visible. Please contact your service provider to renew and restart the app.</div>';
+  else notice.innerHTML="";
+ }
+ if(banner){
+  if(st.state==="stopped"){
+   banner.className="show";
+   banner.innerHTML='<b style="font-size:18px">Online ordering is temporarily unavailable</b>'
+    +'<p class="mut">Please call or WhatsApp the store to order your medicines.</p>'
+    +'<div class="row"><a class="btn light" style="text-align:center;text-decoration:none" href="tel:+918929306090">📞 Call Store</a>'
+    +'<a class="btn wa" style="text-align:center;text-decoration:none" href="https://wa.me/918929306090?text=Hello%20Royal%20Pharmacy%2C%20I%20need%20medicines" target="_blank" rel="noopener">WhatsApp +91 89293 06090</a></div>';
+  }else{banner.className="";banner.innerHTML=""}
+ }
+ if(btn){btn.disabled=(st.state==="stopped");btn.textContent=st.state==="stopped"?"⛔ Online Ordering Unavailable":"✅ Place Order"}
+}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
 function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},3200)}
@@ -469,6 +541,7 @@ function repeatLast(){
 }
 function selectedPay(){var r=document.querySelector('input[name="pay"]:checked');return r?r.value:"UPI on Delivery"}
 function placeOrder(){
+ if(ordersStopped()){toast("Online ordering is temporarily unavailable. Please call or WhatsApp the store: +91 89293 06090");return}
  var name=document.getElementById("coName").value.trim(),mob=document.getElementById("coMobile").value.trim(),
      addr=document.getElementById("coAddr").value.trim(),note=document.getElementById("coNote").value.trim();
  if(!cartItems().length&&!state.rxData){toast("Please add a medicine or upload a prescription first");return}
@@ -487,6 +560,7 @@ function placeOrder(){
  goCust("orders");
 }
 function orderOnWhatsApp(){
+ if(ordersStopped()){window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Hello Royal Pharmacy, I need medicines."),"_blank");return}
  var items=cartItems(),lines=items.map(function(i){return i.custom?"• "+i.name+" × "+i.qty+" — Price confirmed by store":"• "+i.name+" × "+i.qty+" — "+money(i.price*i.qty)});
  var msg="Hello Royal Pharmacy, my order:\n"+(lines.join("\n")||"I am sending my prescription")
   +"\nKnown items total: "+money(cartTotal())+(hasCustomItems(items)?" (typed medicine price to be confirmed in bill)":"")+"\nPayment: "+selectedPay()+"\n"+state.fulfil;
@@ -697,7 +771,7 @@ function renderAlert(){
 }
 document.addEventListener("click",function(){if(state.role==="chemist"&&newCount()>0&&!state.alertMuted&&!beepTimer)startAlert()});
 
-function renderAll(){renderCats();renderMeds();renderCart();renderHistory();renderProfile();renderRefills();
+function renderAll(){renderSubscription();renderCats();renderMeds();renderCart();renderHistory();renderProfile();renderRefills();
  renderChemOrders();renderCustomers();renderStock();renderDispatchBanner();renderNav()}
 renderAll();
 if(chemistRoute()){renderPinPad();openModal("pinModal")}
