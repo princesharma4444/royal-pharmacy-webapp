@@ -78,6 +78,12 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(255
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}
 .wa{background:#25d366!important;color:#fff!important}
 .empty{text-align:center;color:var(--mut);padding:28px 12px}
+.custombox{background:linear-gradient(135deg,#fff7e8,#eaf7f6);border:2px dashed var(--teal);border-radius:20px;padding:16px;margin:13px 0}
+.custombox h3{margin:0 0 4px;font-size:18px}.custombox p{margin:0 0 11px}
+.customrow{display:flex;gap:8px}.customrow input[type=text]{flex:1;min-width:0;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.customrow input[type=number]{width:72px;padding:14px 8px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:center}
+.customitem{background:#fff7e8!important;border-color:#f2c879!important}
+.customtag{display:inline-block;background:#ffe1a8;color:#8a5200;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;margin-left:6px;vertical-align:middle}
 .rxprev{width:100%;max-height:240px;object-fit:contain;border-radius:15px;border:1px solid var(--line);margin-top:10px;display:none}
 .pinDots{display:flex;justify-content:center;gap:12px;margin:18px 0}
 .pinDots i{width:16px;height:16px;border-radius:50%;background:#dfe9eb;display:block}
@@ -110,6 +116,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
     <a class="btn wa" style="text-align:center;text-decoration:none" href="https://wa.me/918929306090?text=Hello%20Royal%20Pharmacy%2C%20I%20need%20medicines" target="_blank" rel="noopener">WhatsApp</a>
   </div>
   <div class="search"><input id="searchBox" placeholder="🔍 Search medicines… e.g. Paracetamol" oninput="renderMeds()"></div>
+  <div class="custombox" id="customBox">
+    <h3>✍️ Can't find your medicine?</h3>
+    <p class="mut"><b>Type any medicine name</b> and order it. The store will confirm its price in your bill.</p>
+    <div class="customrow">
+      <input type="text" id="customMed" placeholder="Type medicine name… e.g. Augmentin 625" onkeydown="if(event.key==='Enter')addCustom()">
+      <input type="number" id="customQty" value="1" min="1" max="99" aria-label="Quantity">
+    </div>
+    <button class="bigbtn" style="margin-top:10px" onclick="addCustom()">➕ Add to Cart</button>
+  </div>
   <div class="cats" id="cats"></div>
   <div class="card" style="background:#eaf7f6">
     <b>BP &amp; Sugar Patients</b>
@@ -258,7 +273,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 
 <div class="modal" id="billModal"><div class="mbox">
 <h3>Send Bill</h3>
-<p class="mut">Enter the total bill amount. The customer will see the bill and payment options.</p>
+<p class="mut" id="billNote">Enter the total bill amount. The customer will see the bill and payment options.</p>
 <label class="f">Bill Amount (₹)</label><input class="t" id="billAmt" inputmode="numeric" placeholder="320">
 <button class="bigbtn" style="margin-top:15px" onclick="confirmBill()">Confirm Bill</button>
 <button class="btn grey" style="width:100%;margin-top:9px" onclick="closeModal('billModal')">Cancel</button>
@@ -288,7 +303,7 @@ var MEDS=[
 var CATS=[["All Medicines","💊"],["Baby Care","👶"],["Diabetes","🩸"],["Personal Care","🧴"],["First Aid","🩹"]];
 var state={
  role:"customer",custPage:"home",chemPage:"orders",cat:"All Medicines",fulfil:"Delivery",filter:"All",
- customer:load("rp_customer",null),cart:load("rp_cart",{}),orders:load("rp_orders",null),
+ customer:load("rp_customer",null),cart:load("rp_cart",{}),customCart:load("rp_custom_cart",[]),orders:load("rp_orders",null),
  refills:load("rp_refills",[]),stock:load("rp_stock",{}),
  rxData:null,alertMuted:false,billOrderId:null,pinEntry:""
 };
@@ -296,7 +311,7 @@ if(!state.orders){state.orders=[
  {id:4101,name:"Sunita Sharma",mobile:"98XXXXXXXX",items:[{name:"Metformin 500mg",qty:2,price:45},{name:"Telmisartan 40mg",qty:1,price:68}],total:320,bill:320,payment:"UPI on Delivery",payStatus:"Pending",fulfil:"Delivery",address:"Lane 4, Near Temple",status:"Dispatched",time:Date.now()-3600000,rx:null,note:""},
  {id:4100,name:"Ramesh Gupta",mobile:"97XXXXXXXX",items:[{name:"Paracetamol 650mg",qty:2,price:32}],total:64,bill:64,payment:"Cash on Delivery",payStatus:"Paid",fulfil:"Pickup",address:"",status:"Delivered",time:Date.now()-86400000,rx:null,note:""}
 ];save("rp_orders",state.orders);}
-/* Migrate older saved orders: add payStatus, drop any old credit payment label */
+/* Migrate older saved orders: add payStatus, normalise payment label */
 state.orders.forEach(function(o){
  if(o.payStatus!=="Paid"&&o.payStatus!=="Pending")o.payStatus="Pending";
  if(["UPI on Delivery","Cash on Delivery","Pay at Store"].indexOf(o.payment)<0)o.payment="Cash on Delivery";
@@ -353,7 +368,7 @@ function exitChemist(){
 /* ---------- Navigation ---------- */
 function goCust(p){state.custPage=p;["home","cart","orders","refill","profile"].forEach(function(x){document.getElementById("c-"+x).classList.toggle("on",x===p)});renderNav();renderAll();window.scrollTo(0,0)}
 function goChem(p){state.chemPage=p;["orders","reminders","customers","stock"].forEach(function(x){document.getElementById("k-"+x).classList.toggle("on",x===p)});renderNav();renderAll();window.scrollTo(0,0)}
-function cartCount(){return Object.values(state.cart).reduce(function(a,b){return a+b},0)}
+function cartCount(){return Object.values(state.cart).reduce(function(a,b){return a+b},0)+state.customCart.reduce(function(a,i){return a+i.qty},0)}
 function newCount(){return state.orders.filter(function(o){return o.status==="New"}).length}
 function renderNav(){
  var n=document.getElementById("bottomNav");
@@ -383,17 +398,47 @@ function renderMeds(){
    qty?'<div class="qty"><button onclick="chgQty('+m.id+',-1)">−</button><b>'+qty+'</b><button onclick="chgQty('+m.id+',1)">+</button></div>'
       :'<button class="btn" onclick="chgQty('+m.id+',1)">Add +</button>';
   return '<div class="med"><div class="ic">'+m.icon+'</div><div class="inf"><b>'+esc(m.name)+'</b><small>'+esc(m.sub)+'</small><div class="price">'+money(m.price)+'</div></div>'+ctrl+'</div>';
- }).join(""):'<div class="empty">This medicine was not found. Ask us on WhatsApp — <a href="https://wa.me/'+WA+'" target="_blank">+91 89293 06090</a></div>';
+ }).join(""):'<div class="empty">This medicine was not found in our list.<br><b>You can still order it — type its name below.</b><br><button class="btn" style="margin-top:12px" onclick="useSearchAsCustom()">✍️ Order “'+esc(q)+'” by typing</button><br><span class="mut">or ask us on WhatsApp — <a href="https://wa.me/'+WA+'" target="_blank">+91 89293 06090</a></span></div>';
 }
 function chgQty(id,d){state.cart[id]=(state.cart[id]||0)+d;if(state.cart[id]<=0)delete state.cart[id];save("rp_cart",state.cart);renderMeds();renderCart();renderNav()}
-function cartItems(){return Object.keys(state.cart).map(function(id){var m=MEDS.find(function(x){return x.id==id});return m?{id:m.id,name:m.name,price:m.price,qty:state.cart[id]}:null}).filter(Boolean)}
-function cartTotal(){return cartItems().reduce(function(a,i){return a+i.price*i.qty},0)}
+function useSearchAsCustom(){
+ var q=document.getElementById("searchBox").value.trim();
+ var box=document.getElementById("customMed");box.value=q;
+ document.getElementById("customBox").scrollIntoView({behavior:"smooth",block:"center"});
+ setTimeout(function(){box.focus()},350);
+}
+function addCustom(){
+ var name=document.getElementById("customMed").value.trim();
+ var qty=Math.max(1,Math.min(99,parseInt(document.getElementById("customQty").value,10)||1));
+ if(name.length<2){toast("Please type the medicine name");document.getElementById("customMed").focus();return}
+ var found=state.customCart.find(function(i){return i.name.toLowerCase()===name.toLowerCase()});
+ if(found)found.qty=Math.min(99,found.qty+qty);
+ else state.customCart.push({name:name,qty:qty,custom:true,price:null});
+ save("rp_custom_cart",state.customCart);
+ document.getElementById("customMed").value="";document.getElementById("customQty").value="1";
+ toast("Added to cart ✅ Price will be confirmed by the store");
+ renderCart();renderNav();
+}
+function chgCustomQty(idx,d){
+ var item=state.customCart[idx];if(!item)return;
+ item.qty+=d;if(item.qty<=0)state.customCart.splice(idx,1);
+ save("rp_custom_cart",state.customCart);renderCart();renderNav();
+}
+function cartItems(){
+ var known=Object.keys(state.cart).map(function(id){var m=MEDS.find(function(x){return x.id==id});return m?{id:m.id,name:m.name,price:m.price,qty:state.cart[id]}:null}).filter(Boolean);
+ var custom=state.customCart.map(function(i,idx){return{name:i.name,qty:i.qty,custom:true,price:null,customIdx:idx}});
+ return known.concat(custom);
+}
+function hasCustomItems(items){return (items||cartItems()).some(function(i){return i.custom})}
+function cartTotal(){return cartItems().reduce(function(a,i){return a+(i.custom?0:i.price*i.qty)},0)}
 function setFulfil(f){state.fulfil=f;document.getElementById("segDel").classList.toggle("on",f==="Delivery");document.getElementById("segPick").classList.toggle("on",f==="Pickup");renderCart()}
 function renderCart(){
  var items=cartItems(),box=document.getElementById("cartList");
  if(!items.length&&!state.rxData){box.innerHTML='<div class="empty">🛒 Your cart is empty.<br>Add medicines from Home or upload a prescription.</div>'}
  else{
-  box.innerHTML=items.map(function(i){return '<div class="med"><div class="ic">💊</div><div class="inf"><b>'+esc(i.name)+'</b><small>'+money(i.price)+' × '+i.qty+'</small></div><div class="qty"><button onclick="chgQty('+i.id+',-1)">−</button><b>'+i.qty+'</b><button onclick="chgQty('+i.id+',1)">+</button></div></div>'}).join("")
+  box.innerHTML=items.map(function(i){
+   if(i.custom)return '<div class="med customitem"><div class="ic">✍️</div><div class="inf"><b>'+esc(i.name)+'<span class="customtag">Typed Medicine</span></b><small>Price confirmed by store × '+i.qty+'</small></div><div class="qty"><button onclick="chgCustomQty('+i.customIdx+',-1)">−</button><b>'+i.qty+'</b><button onclick="chgCustomQty('+i.customIdx+',1)">+</button></div></div>';
+   return '<div class="med"><div class="ic">💊</div><div class="inf"><b>'+esc(i.name)+'</b><small>'+money(i.price)+' × '+i.qty+'</small></div><div class="qty"><button onclick="chgQty('+i.id+',-1)">−</button><b>'+i.qty+'</b><button onclick="chgQty('+i.id+',1)">+</button></div></div>'}).join("")
    +(state.rxData?'<div class="card">📷 <b>Prescription attached</b><p class="mut">The store will check your prescription and prepare the bill.</p><img src="'+state.rxData+'" style="width:100%;border-radius:13px"></div>':"");
  }
  var del=state.fulfil==="Delivery"?(cartTotal()>=299||cartTotal()===0?0:30):0;
@@ -401,6 +446,7 @@ function renderCart(){
   +'<tr><td>Medicines total</td><td style="text-align:right">'+money(cartTotal())+'</td></tr>'
   +'<tr><td>Delivery '+(del===0&&state.fulfil==="Delivery"?"(free above ₹299)":"")+'</td><td style="text-align:right">'+(state.fulfil==="Pickup"?"Pickup":money(del))+'</td></tr>'
   +'<tr><td><b>Total (approx.)</b></td><td style="text-align:right"><b>'+money(cartTotal()+del)+'</b></td></tr></table>'
+  +(hasCustomItems(items)?'<p class="mut"><b>Note:</b> The typed medicine price is not included above — it will be confirmed by the store in your final bill.</p>':"")
   +'<p class="mut">The store will confirm the final bill.</p>';
  if(state.customer){
   document.getElementById("coName").value=state.customer.name||"";
@@ -415,8 +461,11 @@ function onRx(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
  r.readAsDataURL(f)}
 function repeatLast(){
  var mine=myOrders();if(!mine.length){toast("No previous order yet");return}
- mine[0].items.forEach(function(i){var m=MEDS.find(function(x){return x.name===i.name});if(m)state.cart[m.id]=(state.cart[m.id]||0)+i.qty});
- save("rp_cart",state.cart);toast("Your last order is in the cart ✅");goCust("cart");
+ mine[0].items.forEach(function(i){
+  if(i.custom){var f=state.customCart.find(function(x){return x.name.toLowerCase()===i.name.toLowerCase()});
+   if(f)f.qty+=i.qty;else state.customCart.push({name:i.name,qty:i.qty,custom:true,price:null});return}
+  var m=MEDS.find(function(x){return x.name===i.name});if(m)state.cart[m.id]=(state.cart[m.id]||0)+i.qty});
+ save("rp_cart",state.cart);save("rp_custom_cart",state.customCart);toast("Your last order is in the cart ✅");goCust("cart");
 }
 function selectedPay(){var r=document.querySelector('input[name="pay"]:checked');return r?r.value:"UPI on Delivery"}
 function placeOrder(){
@@ -432,15 +481,15 @@ function placeOrder(){
  var order={id:4102+state.orders.length,name:name,mobile:mob,items:cartItems(),total:cartTotal()+del,bill:null,
   payment:selectedPay(),payStatus:"Pending",fulfil:state.fulfil,address:addr,status:"New",time:Date.now(),rx:state.rxData,note:note};
  state.orders.unshift(order);save("rp_orders",state.orders);
- state.cart={};state.rxData=null;save("rp_cart",state.cart);
+ state.cart={};state.customCart=[];state.rxData=null;save("rp_cart",state.cart);save("rp_custom_cart",state.customCart);
  document.getElementById("rxPreview").style.display="none";
  toast("Order received ✅ Royal Pharmacy will confirm shortly");
  goCust("orders");
 }
 function orderOnWhatsApp(){
- var items=cartItems(),lines=items.map(function(i){return "• "+i.name+" × "+i.qty+" — "+money(i.price*i.qty)});
+ var items=cartItems(),lines=items.map(function(i){return i.custom?"• "+i.name+" × "+i.qty+" — Price confirmed by store":"• "+i.name+" × "+i.qty+" — "+money(i.price*i.qty)});
  var msg="Hello Royal Pharmacy, my order:\n"+(lines.join("\n")||"I am sending my prescription")
-  +"\nApprox. total: "+money(cartTotal())+"\nPayment: "+selectedPay()+"\n"+state.fulfil;
+  +"\nKnown items total: "+money(cartTotal())+(hasCustomItems(items)?" (typed medicine price to be confirmed in bill)":"")+"\nPayment: "+selectedPay()+"\n"+state.fulfil;
  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
 }
 
@@ -456,8 +505,12 @@ function payBadge(o){return o.payStatus==="Paid"
 function myOrders(){if(!state.customer)return state.orders.slice();
  return state.orders.filter(function(o){return o.mobile===state.customer.mobile})}
 function orderCard(o,chemist){
- var items=o.items.length?'<ul class="items">'+o.items.map(function(i){return "<li>"+esc(i.name)+" × "+i.qty+" — "+money(i.price*i.qty)+"</li>"}).join("")+"</ul>"
+ var customItems=o.items.filter(function(i){return i.custom});
+ var items=o.items.length?'<ul class="items">'+o.items.map(function(i){
+    return i.custom?'<li style="background:#fff7e8;border:1px solid #f2c879;border-radius:10px;padding:7px 9px;margin:5px 0;list-style:none;margin-left:-19px"><b>✍️ '+esc(i.name)+' × '+i.qty+'</b><span class="customtag">Typed Medicine</span><br><small>Price confirmed by store — include in bill</small></li>'
+     :"<li>"+esc(i.name)+" × "+i.qty+" — "+money(i.price*i.qty)+"</li>"}).join("")+"</ul>"
    :'<p class="mut">📷 Prescription order — the bill will be prepared after checking the prescription.</p>';
+ if(chemist&&customItems.length)items='<div class="alertbox" style="margin:9px 0"><b>✍️ Typed medicine in this order:</b> '+customItems.map(function(i){return esc(i.name)+" × "+i.qty}).join(", ")+'<br><span class="mut">Check stock and include its price in the Send Bill amount.</span></div>'+items;
  var amt=o.bill!=null?money(o.bill):money(o.total)+" (approx.)";
  var head='<div class="top"><div><b>Order #'+o.id+(chemist?" • "+esc(o.name):"")+'</b><div class="mut">'+new Date(o.time).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+' • '+esc(o.fulfil)+'</div></div><div style="text-align:right">'+statusBadge(o.status)+'<div style="margin-top:5px">'+payBadge(o)+'</div></div></div>';
  var meta='<p class="mut" style="margin:6px 0">💳 '+esc(o.payment)+' • Total: <b>'+amt+'</b>'+(o.bill!=null?' • <span class="badge blue">Bill Confirmed</span>':"")
@@ -585,7 +638,11 @@ function viewRx(id){var o=state.orders.find(function(x){return x.id===id});
   :'<p class="mut">No prescription photo was attached to this order.</p>';
  openModal("rxModal")}
 function openBill(id){state.billOrderId=id;var o=state.orders.find(function(x){return x.id===id});
- document.getElementById("billAmt").value=o?Math.round(o.total):"";openModal("billModal")}
+ document.getElementById("billAmt").value=o?Math.round(o.total):"";
+ document.getElementById("billNote").textContent=o&&hasCustomItems(o.items)
+  ?"This order has a typed medicine. Enter the total bill amount including its price. The customer will see the bill and Paid / Pending Amount status."
+  :"Enter the total bill amount. The customer will see the bill and payment options.";
+ openModal("billModal")}
 function confirmBill(){var amt=Number(document.getElementById("billAmt").value);
  if(!(amt>0)){toast("Please enter a valid bill amount");return}
  var o=state.orders.find(function(x){return x.id===state.billOrderId});if(o){o.bill=amt;save("rp_orders",state.orders)}
