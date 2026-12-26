@@ -98,6 +98,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .pinDots i.filled{background:var(--teal)}
 .pinPad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .pinPad button{padding:17px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font-size:22px;font-weight:800;color:var(--ink)}
+.powered{text-align:center;color:var(--mut);font-size:12px;font-weight:650;padding:18px 8px 6px}.powered b{color:var(--teal)}
 @media(min-width:700px){.wrap{max-width:640px}.hbar,.navin{max-width:640px}}
 </style>
 </head>
@@ -142,6 +143,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   </div>
   <h3 class="sec">Medicines</h3>
   <div id="medList"></div>
+  <p class="powered">Powered by <b>Prisud.AI</b></p>
  </div>
 
  <div class="page" id="c-cart">
@@ -198,6 +200,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
       <a class="btn wa" style="text-align:center;text-decoration:none" href="https://wa.me/918929306090" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
+  <p class="powered">Powered by <b>Prisud.AI</b></p>
  </div>
 </section>
 
@@ -374,7 +377,8 @@ function renderSubscription(){
   +'<div><small>End Date</small><b>'+esc(sub.end)+'</b></div>'
   +'<div><small>Days Remaining</small><b>'+(st.state==="active"?st.daysLeft+" days":"0 days")+'</b></div>'
   +'<div><small>Status</small><b>'+(st.state==="active"?"Active":st.state==="grace"?"Grace Period":"Stopped")+'</b></div>'
-  +'</div><p class="mut" style="margin:0">Subscription is managed by your service provider. Please contact your service provider to renew.</p></div>';
+  +'</div><p class="mut" style="margin:0">Subscription is managed by your service provider. Please contact your service provider to renew.</p>'
+  +'<p class="powered" style="padding:12px 0 0">Developed &amp; Managed by <b>Prisud.AI</b></p></div>';
  if(notice){
   if(st.state==="grace")notice.innerHTML='<div class="alertbox red"><b>⚠ Subscription expired.</b> '+(st.graceLeft>0?'Please renew within '+st.graceLeft+' day'+(st.graceLeft===1?"":"s")+'.':'Today is the last day of the grace period — please renew today.')+' The app will stop taking new orders after the 7-day grace period.</div>';
   else if(st.state==="stopped")notice.innerHTML='<div class="alertbox red"><b>⛔ Subscription stopped.</b> New orders are paused. Your order history and data are safe and visible. Please contact your service provider to renew and restart the app.</div>';
