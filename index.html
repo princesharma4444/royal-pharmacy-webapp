@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,16 +9,12 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--teal:#0b7a75;--teal2:#0aa39b;--blue:#155e9c;--ink:#17313d;--mut:#647985;--bg:#f3f8f8;--card:#fff;--line:#dce9ea;--amber:#fff3df;--orange:#e67e22;--red:#d93b3b;--green:#159947;--shadow:0 8px 28px rgba(11,80,90,.10)}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
 .wrap{max-width:560px;margin:0 auto;padding:0 14px 96px}
 header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hbar{max-width:560px;margin:auto;padding:12px 14px 10px;display:flex;align-items:center;gap:11px}
 .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;display:grid;place-items:center;font-size:27px;font-weight:800;flex:none}
 .brand{flex:1;min-width:0}.brand h1{font-size:21px;margin:0;line-height:1.1}.brand p{margin:2px 0 0;color:var(--teal);font-weight:700;font-size:13px}
-.role{display:flex;background:#e8f2f2;border-radius:999px;padding:3px}
-.role button{border:0;background:transparent;padding:8px 12px;border-radius:999px;font-weight:700;color:var(--mut);font-size:13px}
-.role button.on{background:var(--teal);color:#fff}
 .hero{background:linear-gradient(135deg,#0b7a75,#155e9c);color:#fff;border-radius:22px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
 .hero h2{margin:0 0 5px;font-size:23px}.hero p{margin:0;opacity:.92}
 .search{display:flex;gap:8px;margin:12px 0}
@@ -28,9 +24,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdro
 .bigbtn small{display:block;font-size:13px;font-weight:600;opacity:.92;margin-top:2px}
 .btn{border:0;border-radius:13px;padding:12px 14px;background:var(--teal);color:#fff;font-weight:750}
 .btn.blue{background:var(--blue)}.btn.light{background:#e9f4f4;color:var(--teal)}.btn.orange{background:var(--orange)}.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.grey{background:#edf2f3;color:var(--ink)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:9px}.row>*{flex:1}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
 .cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 3px;text-align:center;font-size:11px;font-weight:700;color:var(--ink)}
 .cat span{display:block;font-size:23px;margin-bottom:4px}.cat.on{border-color:var(--teal);background:#e7f6f5;color:var(--teal)}
@@ -85,6 +79,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .wa{background:#25d366!important;color:#fff!important}
 .empty{text-align:center;color:var(--mut);padding:28px 12px}
 .rxprev{width:100%;max-height:240px;object-fit:contain;border-radius:15px;border:1px solid var(--line);margin-top:10px;display:none}
+.pinDots{display:flex;justify-content:center;gap:12px;margin:18px 0}
+.pinDots i{width:16px;height:16px;border-radius:50%;background:#dfe9eb;display:block}
+.pinDots i.filled{background:var(--teal)}
+.pinPad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pinPad button{padding:17px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font-size:22px;font-weight:800;color:var(--ink)}
 @media(min-width:700px){.wrap{max-width:640px}.hbar,.navin{max-width:640px}}
 </style>
 </head>
@@ -92,7 +91,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <header><div class="hbar">
 <div class="logo">✚</div>
 <div class="brand"><h1>Royal Pharmacy</h1><p>Fast Home Delivery</p></div>
-<div class="role"><button id="roleCust" class="on" onclick="setRole('customer')">Customer</button><button id="roleChem" onclick="setRole('chemist')">Chemist</button></div>
 </div></header>
 
 <div class="wrap">
@@ -102,23 +100,23 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <!-- CUSTOMER -->
 <section id="viewCustomer">
  <div class="page on" id="c-home">
-  <div class="hero"><h2>Namaste 🙏</h2><p id="helloTxt">Dawai ghar baithe mangwayein — prescription bhejein ya dawa search karein.</p></div>
-  <button class="bigbtn" onclick="document.getElementById('rxFile').click()">📷 UPLOAD PRESCRIPTION<small>Parchi ki photo kheencho aur order karo</small></button>
+  <div class="hero"><h2 id="helloHead">Welcome 🙏</h2><p id="helloTxt">Order medicines from home — upload your prescription or search for a medicine.</p></div>
+  <button class="bigbtn" onclick="document.getElementById('rxFile').click()">📷 UPLOAD PRESCRIPTION<small>Take a photo of your prescription and order</small></button>
   <input type="file" id="rxFile" accept="image/*" hidden onchange="onRx(event)">
   <img id="rxPreview" class="rxprev" alt="Prescription preview">
   <div class="row" style="margin-top:11px">
     <button class="btn light" onclick="repeatLast()">↻ Repeat Last Order</button>
     <a class="btn light" style="text-align:center;text-decoration:none" href="tel:+918929306090">📞 Call Store</a>
-    <a class="btn wa" style="text-align:center;text-decoration:none" href="https://wa.me/918929306090?text=Namaste%20Royal%20Pharmacy%2C%20mujhe%20dawai%20chahiye" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn wa" style="text-align:center;text-decoration:none" href="https://wa.me/918929306090?text=Hello%20Royal%20Pharmacy%2C%20I%20need%20medicines" target="_blank" rel="noopener">WhatsApp</a>
   </div>
-  <div class="search"><input id="searchBox" placeholder="🔍 Dawa search karein… jaise Paracetamol" oninput="renderMeds()"></div>
+  <div class="search"><input id="searchBox" placeholder="🔍 Search medicines… e.g. Paracetamol" oninput="renderMeds()"></div>
   <div class="cats" id="cats"></div>
   <div class="card" style="background:#eaf7f6">
     <b>BP &amp; Sugar Patients</b>
-    <p class="mut" style="margin:5px 0 11px">Har mahine automatic refill reminder — dawa khatm hone se pehle yaad dilayenge.</p>
-    <button class="btn" onclick="goCust('refill')">Monthly Refill Set Karein</button>
+    <p class="mut" style="margin:5px 0 11px">Monthly automatic refill reminders — we will remind you before your medicine runs out.</p>
+    <button class="btn" onclick="goCust('refill')">Set Monthly Refill</button>
   </div>
-  <h3 class="sec">Dawaiyaan</h3>
+  <h3 class="sec">Medicines</h3>
   <div id="medList"></div>
  </div>
 
@@ -126,26 +124,25 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
   <h3 class="sec">🛒 Cart / Checkout</h3>
   <div id="cartList"></div>
   <div class="card">
-    <b>Delivery ya Pickup?</b>
+    <b>Delivery or Pickup?</b>
     <div class="seg"><button id="segDel" class="on" onclick="setFulfil('Delivery')">🚚 Home Delivery</button><button id="segPick" onclick="setFulfil('Pickup')">🏪 Store Pickup</button></div>
-    <label class="f">Aapka Naam</label><input class="t" id="coName" placeholder="Poora naam">
-    <label class="f">Mobile Number</label><input class="t" id="coMobile" inputmode="tel" maxlength="10" placeholder="10 digit mobile">
-    <label class="f">Address (Delivery ke liye)</label><textarea class="t" id="coAddr" rows="2" placeholder="Ghar no, gali, area, landmark"></textarea>
-    <label class="f">Note (optional)</label><input class="t" id="coNote" placeholder="Koi khaas baat…">
+    <label class="f">Your Name</label><input class="t" id="coName" placeholder="Full name">
+    <label class="f">Mobile Number</label><input class="t" id="coMobile" inputmode="tel" maxlength="10" placeholder="10-digit mobile">
+    <label class="f">Address (for delivery)</label><textarea class="t" id="coAddr" rows="2" placeholder="House no, street, area, landmark"></textarea>
+    <label class="f">Note (optional)</label><input class="t" id="coNote" placeholder="Anything we should know…">
   </div>
   <div class="card">
     <b>💳 Payment Options</b>
     <div class="pay" id="payOpts">
-      <label><input type="radio" name="pay" value="UPI on Delivery" checked><span>UPI on Delivery<small>Dawa milne par UPI / QR se payment karein</small></span></label>
-      <label><input type="radio" name="pay" value="Cash on Delivery"><span>Cash on Delivery<small>Dawa milne par cash dein</small></span></label>
-      <label><input type="radio" name="pay" value="Pay at Store"><span>Pay at Store<small>Pickup ke samay dukaan par payment</small></span></label>
-      <label><input type="radio" name="pay" value="Udhar (Regular Customer)"><span>Udhar — Regular Customer<small>Khate me likh dein, baad me hisaab</small></span></label>
+      <label><input type="radio" name="pay" value="UPI on Delivery" checked><span>UPI on Delivery<small>Pay by UPI / QR when your medicine arrives</small></span></label>
+      <label><input type="radio" name="pay" value="Cash on Delivery"><span>Cash on Delivery<small>Pay cash when your medicine arrives</small></span></label>
+      <label><input type="radio" name="pay" value="Pay at Store"><span>Pay at Store<small>Pay at the store when you pick up</small></span></label>
     </div>
-    <p class="mut">Bill dukaan se confirm hoga. Prescription wali dawa bina valid prescription nahi di jayegi.</p>
+    <p class="mut">The store will confirm your bill. Prescription medicines will not be given without a valid prescription.</p>
   </div>
   <div class="card" id="cartTotal"></div>
-  <button class="bigbtn" onclick="placeOrder()">✅ Order Place Karein</button>
-  <button class="btn wa" style="width:100%;margin-top:10px;padding:15px" onclick="orderOnWhatsApp()">WhatsApp par Order Bhejein</button>
+  <button class="bigbtn" onclick="placeOrder()">✅ Place Order</button>
+  <button class="btn wa" style="width:100%;margin-top:10px;padding:15px" onclick="orderOnWhatsApp()">Order on WhatsApp</button>
  </div>
 
  <div class="page" id="c-orders">
@@ -156,21 +153,21 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
  <div class="page" id="c-refill">
   <h3 class="sec">⏰ Monthly Refill Reminder</h3>
   <div class="card">
-    <p class="mut" style="margin-top:0">BP, Sugar, Thyroid ki dawa har 25–28 din me khatm hoti hai. Reminder set karein, hum samay par yaad dilayenge.</p>
-    <label class="f">Dawa ka naam</label><input class="t" id="rfMed" placeholder="jaise Metformin 500mg">
-    <label class="f">Har kitne din me chahiye?</label>
+    <p class="mut" style="margin-top:0">BP, Sugar and Thyroid medicines usually run out every 25–28 days. Set a reminder and we will remind you in time.</p>
+    <label class="f">Medicine name</label><input class="t" id="rfMed" placeholder="e.g. Metformin 500mg">
+    <label class="f">Needed every how many days?</label>
     <select class="t" id="rfDays"><option>25</option><option selected>28</option><option>30</option></select>
-    <label class="f">Agli refill date</label><input class="t" type="date" id="rfDate">
-    <button class="bigbtn" style="margin-top:16px" onclick="saveRefill()">Reminder Set Karein</button>
+    <label class="f">Next refill date</label><input class="t" type="date" id="rfDate">
+    <button class="bigbtn" style="margin-top:16px" onclick="saveRefill()">Set Reminder</button>
   </div>
   <div id="refillList"></div>
  </div>
 
  <div class="page" id="c-profile">
-  <h3 class="sec">👤 Mera Account</h3>
+  <h3 class="sec">👤 My Account</h3>
   <div id="profileBox"></div>
   <div class="card">
-    <b>Royal Pharmacy se sampark</b>
+    <b>Contact Royal Pharmacy</b>
     <p class="mut">Call / WhatsApp: +91 89293 06090</p>
     <div class="row">
       <a class="btn light" style="text-align:center;text-decoration:none" href="tel:+918929306090">📞 Call</a>
@@ -180,17 +177,20 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
  </div>
 </section>
 
-<!-- CHEMIST -->
+<!-- CHEMIST (hidden route only: ?chemist=1 + PIN) -->
 <section id="viewChemist" style="display:none">
  <div class="page on" id="k-orders">
-  <h3 class="sec">🧑‍⚕️ Chemist Dashboard — Royal Pharmacy</h3>
+  <div class="row" style="align-items:center;margin-top:14px">
+    <h3 class="sec" style="margin:0;flex:3">🧑‍⚕️ Chemist Dashboard</h3>
+    <button class="btn grey" onclick="exitChemist()">Exit</button>
+  </div>
   <div class="stats">
     <div class="stat"><small>New Orders</small><b id="stNew">0</b></div>
-    <div class="stat"><small>Pending Bills</small><b id="stPending">0</b></div>
+    <div class="stat"><small>Pending Amount</small><b id="stPending">₹0</b></div>
     <div class="stat"><small>Today Sales</small><b id="stSales">₹0</b></div>
   </div>
-  <div class="alertbox red"><b>⚠ Expiry Alert:</b> 12 medicines 30 din ke andar expire hongi — supplier return / pehle bechne ki list Stock tab me hai.</div>
-  <div class="alertbox"><b>📦 Low Stock:</b> Paracetamol 650, ORS, Cetirizine kam bache hain — order list Stock tab me taiyaar hai.</div>
+  <div class="alertbox red"><b>⚠ Expiry Alert:</b> 12 medicines will expire within 30 days — return-to-supplier / sell-first list is in the Stock tab.</div>
+  <div class="alertbox"><b>📦 Low Stock:</b> Paracetamol 650, ORS and Cetirizine are running low — the supplier order list is ready in the Stock tab.</div>
   <div class="seg" id="orderFilter">
     <button class="on" onclick="setFilter('All',this)">All Orders</button>
     <button onclick="setFilter('New',this)">New</button>
@@ -206,31 +206,27 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
  </div>
 
  <div class="page" id="k-customers">
-  <h3 class="sec">👥 Customers &amp; Udhar Khata</h3>
-  <div class="card"><b>Udhar Khata</b><div id="khataList"></div>
-    <label class="f">Naya udhar jodein — Customer naam</label><input class="t" id="khName" placeholder="Naam">
-    <label class="f">Rakam (₹)</label><input class="t" id="khAmt" inputmode="numeric" placeholder="500">
-    <button class="btn" style="width:100%;margin-top:13px" onclick="addKhata()">Khate me Jodein</button>
-  </div>
+  <h3 class="sec">👥 Customers &amp; Payments</h3>
+  <div class="card"><b>Payment Summary</b><div id="paySummary"></div></div>
   <div class="card"><b>Customer History</b><div id="custList"></div></div>
  </div>
 
  <div class="page" id="k-stock">
   <h3 class="sec">📦 Stock, Expiry &amp; Supplier Order</h3>
-  <div class="card"><b>Expiry — pehle ye nikalein</b>
-    <table><tr><th>Dawa</th><th>Expiry</th><th>Qty</th></tr>
-    <tr><td>Amoxicillin 250mg</td><td>18 din</td><td>14 strip</td></tr>
-    <tr><td>Cough Syrup 100ml</td><td>24 din</td><td>9 bottle</td></tr>
-    <tr><td>Vitamin D3</td><td>29 din</td><td>22 strip</td></tr></table>
+  <div class="card"><b>Expiry — move these first</b>
+    <table><tr><th>Medicine</th><th>Expiry</th><th>Qty</th></tr>
+    <tr><td>Amoxicillin 250mg</td><td>18 days</td><td>14 strips</td></tr>
+    <tr><td>Cough Syrup 100ml</td><td>24 days</td><td>9 bottles</td></tr>
+    <tr><td>Vitamin D3</td><td>29 days</td><td>22 strips</td></tr></table>
   </div>
   <div class="card"><b>Low Stock — Supplier Order List</b>
-    <table><tr><th>Dawa</th><th>Bacha</th><th>Order</th></tr>
-    <tr><td>Paracetamol 650mg</td><td>6 strip</td><td>100 strip</td></tr>
-    <tr><td>ORS Powder</td><td>11 packet</td><td>200 packet</td></tr>
-    <tr><td>Cetirizine 10mg</td><td>4 strip</td><td>50 strip</td></tr></table>
-    <a class="btn wa" style="display:block;text-align:center;text-decoration:none;margin-top:13px" target="_blank" rel="noopener" href="https://wa.me/918929306090?text=Royal%20Pharmacy%20supplier%20order%20list%20taiyaar%20hai">WhatsApp par List Bhejein</a>
+    <table><tr><th>Medicine</th><th>Left</th><th>Order</th></tr>
+    <tr><td>Paracetamol 650mg</td><td>6 strips</td><td>100 strips</td></tr>
+    <tr><td>ORS Powder</td><td>11 packets</td><td>200 packets</td></tr>
+    <tr><td>Cetirizine 10mg</td><td>4 strips</td><td>50 strips</td></tr></table>
+    <a class="btn wa" style="display:block;text-align:center;text-decoration:none;margin-top:13px" target="_blank" rel="noopener" href="https://wa.me/918929306090?text=Royal%20Pharmacy%20supplier%20order%20list%20is%20ready">Send List on WhatsApp</a>
   </div>
-  <div class="card"><b>Dawa In Stock / Out of Stock</b><div id="stockList"></div></div>
+  <div class="card"><b>Medicine In Stock / Out of Stock</b><div id="stockList"></div></div>
  </div>
 </section>
 </div>
@@ -239,23 +235,32 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 
 <div class="modal" id="loginModal"><div class="mbox">
 <h3>👤 Customer Login</h3>
-<p class="mut">Naam aur mobile number daliye. Order history isi number se dikhegi.</p>
-<label class="f">Naam</label><input class="t" id="liName" placeholder="Aapka naam">
-<label class="f">Mobile Number</label><input class="t" id="liMobile" inputmode="tel" maxlength="10" placeholder="10 digit mobile">
-<button class="bigbtn" style="margin-top:16px" onclick="doLogin()">Login Karein</button>
-<button class="btn grey" style="width:100%;margin-top:9px" onclick="closeModal('loginModal')">Baad me</button>
+<p class="mut">Enter your name, mobile number and address. Your order history will be linked to this number, and your address will be filled in at checkout.</p>
+<label class="f">Name</label><input class="t" id="liName" placeholder="Your name">
+<label class="f">Mobile Number</label><input class="t" id="liMobile" inputmode="tel" maxlength="10" placeholder="10-digit mobile">
+<label class="f">Address</label><textarea class="t" id="liAddr" rows="2" placeholder="House no, street, area, landmark"></textarea>
+<button class="bigbtn" style="margin-top:16px" onclick="doLogin()">Login</button>
+<button class="btn grey" style="width:100%;margin-top:9px" onclick="closeModal('loginModal')">Later</button>
+</div></div>
+
+<div class="modal" id="pinModal"><div class="mbox" style="text-align:center">
+<h3>🔒 Chemist Login</h3>
+<p class="mut">Enter the 4-digit chemist PIN.</p>
+<div class="pinDots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+<div class="pinPad" id="pinPad"></div>
+<p class="mut" id="pinError" style="color:var(--red);font-weight:700;min-height:20px"></p>
 </div></div>
 
 <div class="modal" id="rxModal"><div class="mbox">
 <h3>Prescription</h3><div id="rxModalBody"></div>
-<button class="btn grey" style="width:100%;margin-top:13px" onclick="closeModal('rxModal')">Band Karein</button>
+<button class="btn grey" style="width:100%;margin-top:13px" onclick="closeModal('rxModal')">Close</button>
 </div></div>
 
 <div class="modal" id="billModal"><div class="mbox">
-<h3>Bill Bhejein</h3>
-<p class="mut">Bill ki kul rakam daliye. Customer ko bill aur payment option dikhega.</p>
+<h3>Send Bill</h3>
+<p class="mut">Enter the total bill amount. The customer will see the bill and payment options.</p>
 <label class="f">Bill Amount (₹)</label><input class="t" id="billAmt" inputmode="numeric" placeholder="320">
-<button class="bigbtn" style="margin-top:15px" onclick="confirmBill()">Bill Confirm Karein</button>
+<button class="bigbtn" style="margin-top:15px" onclick="confirmBill()">Confirm Bill</button>
 <button class="btn grey" style="width:100%;margin-top:9px" onclick="closeModal('billModal')">Cancel</button>
 </div></div>
 
@@ -263,34 +268,40 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <script>
 "use strict";
 var WA="918929306090";
+var CHEMIST_PIN="2580";
 var MEDS=[
-{id:1,name:"Paracetamol 650mg",sub:"Bukhar / dard • 15 tablet strip",price:32,cat:"All Medicines",icon:"💊"},
-{id:2,name:"Cetirizine 10mg",sub:"Allergy / sardi • 10 tablet",price:28,cat:"All Medicines",icon:"🤧"},
+{id:1,name:"Paracetamol 650mg",sub:"Fever / pain • strip of 15 tablets",price:32,cat:"All Medicines",icon:"💊"},
+{id:2,name:"Cetirizine 10mg",sub:"Allergy / cold • 10 tablets",price:28,cat:"All Medicines",icon:"🤧"},
 {id:3,name:"ORS Powder",sub:"Dehydration • 21.8g packet",price:22,cat:"All Medicines",icon:"🥤"},
-{id:4,name:"Metformin 500mg",sub:"Sugar / Diabetes • 20 tablet",price:45,cat:"Diabetes",icon:"🩸"},
-{id:5,name:"Glucometer Strips (50)",sub:"Sugar test strips",price:649,cat:"Diabetes",icon:"📟"},
-{id:6,name:"Telmisartan 40mg",sub:"BP ki dawa • 15 tablet",price:68,cat:"Diabetes",icon:"❤️"},
+{id:4,name:"Metformin 500mg",sub:"Diabetes • 20 tablets",price:45,cat:"Diabetes",icon:"🩸"},
+{id:5,name:"Glucometer Strips (50)",sub:"Blood sugar test strips",price:649,cat:"Diabetes",icon:"📟"},
+{id:6,name:"Telmisartan 40mg",sub:"Blood pressure • 15 tablets",price:68,cat:"Diabetes",icon:"❤️"},
 {id:7,name:"Baby Diaper (M, 30 pc)",sub:"Baby care",price:399,cat:"Baby Care",icon:"👶"},
 {id:8,name:"Baby Lotion 200ml",sub:"Baby care",price:185,cat:"Baby Care",icon:"🧴"},
-{id:9,name:"Antiseptic Liquid 250ml",sub:"First aid / ghaw safai",price:145,cat:"First Aid",icon:"🩹"},
+{id:9,name:"Antiseptic Liquid 250ml",sub:"First aid / wound cleaning",price:145,cat:"First Aid",icon:"🩹"},
 {id:10,name:"Bandage + Cotton Combo",sub:"First aid kit",price:99,cat:"First Aid",icon:"🩺"},
-{id:11,name:"Vitamin D3 60K",sub:"Hafta me 1 capsule • 4 pc",price:120,cat:"Personal Care",icon:"☀️"},
+{id:11,name:"Vitamin D3 60K",sub:"1 capsule weekly • 4 pc",price:120,cat:"Personal Care",icon:"☀️"},
 {id:12,name:"Hand Sanitizer 500ml",sub:"Personal care",price:149,cat:"Personal Care",icon:"🧼"},
-{id:13,name:"Digene Gel 200ml",sub:"Acidity / pet",price:135,cat:"All Medicines",icon:"🫙"},
-{id:14,name:"Cough Syrup 100ml",sub:"Khansi",price:95,cat:"All Medicines",icon:"🍯"}
+{id:13,name:"Digene Gel 200ml",sub:"Acidity / stomach",price:135,cat:"All Medicines",icon:"🫙"},
+{id:14,name:"Cough Syrup 100ml",sub:"Cough relief",price:95,cat:"All Medicines",icon:"🍯"}
 ];
 var CATS=[["All Medicines","💊"],["Baby Care","👶"],["Diabetes","🩸"],["Personal Care","🧴"],["First Aid","🩹"]];
 var state={
  role:"customer",custPage:"home",chemPage:"orders",cat:"All Medicines",fulfil:"Delivery",filter:"All",
  customer:load("rp_customer",null),cart:load("rp_cart",{}),orders:load("rp_orders",null),
- refills:load("rp_refills",[]),khata:load("rp_khata",null),stock:load("rp_stock",{}),
- rxData:null,alertMuted:false,billOrderId:null
+ refills:load("rp_refills",[]),stock:load("rp_stock",{}),
+ rxData:null,alertMuted:false,billOrderId:null,pinEntry:""
 };
 if(!state.orders){state.orders=[
- {id:4101,name:"Sunita Sharma",mobile:"98XXXXXXXX",items:[{name:"Metformin 500mg",qty:2,price:45},{name:"Telmisartan 40mg",qty:1,price:68}],total:320,bill:320,payment:"UPI on Delivery",fulfil:"Delivery",address:"Gali 4, Near Mandir",status:"Dispatched",time:Date.now()-3600000,rx:null,note:""},
- {id:4100,name:"Ramesh Gupta",mobile:"97XXXXXXXX",items:[{name:"Paracetamol 650mg",qty:2,price:32}],total:64,bill:64,payment:"Cash on Delivery",fulfil:"Pickup",address:"",status:"Delivered",time:Date.now()-86400000,rx:null,note:""}
+ {id:4101,name:"Sunita Sharma",mobile:"98XXXXXXXX",items:[{name:"Metformin 500mg",qty:2,price:45},{name:"Telmisartan 40mg",qty:1,price:68}],total:320,bill:320,payment:"UPI on Delivery",payStatus:"Pending",fulfil:"Delivery",address:"Lane 4, Near Temple",status:"Dispatched",time:Date.now()-3600000,rx:null,note:""},
+ {id:4100,name:"Ramesh Gupta",mobile:"97XXXXXXXX",items:[{name:"Paracetamol 650mg",qty:2,price:32}],total:64,bill:64,payment:"Cash on Delivery",payStatus:"Paid",fulfil:"Pickup",address:"",status:"Delivered",time:Date.now()-86400000,rx:null,note:""}
 ];save("rp_orders",state.orders);}
-if(!state.khata){state.khata=[{name:"Ramesh Gupta",amt:450,days:6},{name:"Sunita Sharma",amt:320,days:2}];save("rp_khata",state.khata);}
+/* Migrate older saved orders: add payStatus, drop any old credit payment label */
+state.orders.forEach(function(o){
+ if(o.payStatus!=="Paid"&&o.payStatus!=="Pending")o.payStatus="Pending";
+ if(["UPI on Delivery","Cash on Delivery","Pay at Store"].indexOf(o.payment)<0)o.payment="Cash on Delivery";
+});
+save("rp_orders",state.orders);
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -299,15 +310,47 @@ function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style
 function closeModal(id){document.getElementById(id).classList.remove("show")}
 function openModal(id){document.getElementById(id).classList.add("show")}
 
-/* ---------- Navigation ---------- */
-function setRole(r){state.role=r;
- document.getElementById("roleCust").classList.toggle("on",r==="customer");
- document.getElementById("roleChem").classList.toggle("on",r==="chemist");
- document.getElementById("viewCustomer").style.display=r==="customer"?"block":"none";
- document.getElementById("viewChemist").style.display=r==="chemist"?"block":"none";
- renderNav();renderAll();window.scrollTo(0,0);
- if(r==="chemist")startAlert();else stopAlertSound();
+/* ---------- Hidden chemist access (?chemist=1 + PIN) ---------- */
+function chemistRoute(){try{return new URLSearchParams(window.location.search).get("chemist")==="1"}catch(e){return false}}
+function renderPinPad(){
+ var keys=["1","2","3","4","5","6","7","8","9","","0","⌫"];
+ document.getElementById("pinPad").innerHTML=keys.map(function(k){
+  return k?'<button onclick="pinKey(\''+k+'\')">'+k+'</button>':'<span></span>'}).join("");
+ renderPinDots();
 }
+function renderPinDots(){
+ var dots=document.querySelectorAll("#pinDots i");
+ dots.forEach(function(d,i){d.classList.toggle("filled",i<state.pinEntry.length)});
+}
+function pinKey(k){
+ if(k==="⌫")state.pinEntry=state.pinEntry.slice(0,-1);
+ else if(state.pinEntry.length<4)state.pinEntry+=k;
+ renderPinDots();
+ if(state.pinEntry.length===4){
+  if(state.pinEntry===CHEMIST_PIN){
+   state.pinEntry="";document.getElementById("pinError").textContent="";
+   closeModal("pinModal");enterChemist();
+  }else{
+   document.getElementById("pinError").textContent="Wrong PIN. Please try again.";
+   state.pinEntry="";setTimeout(renderPinDots,350);
+  }
+ }
+}
+function enterChemist(){
+ state.role="chemist";
+ document.getElementById("viewCustomer").style.display="none";
+ document.getElementById("viewChemist").style.display="block";
+ renderNav();renderAll();window.scrollTo(0,0);startAlert();
+}
+function exitChemist(){
+ state.role="customer";stopAlertSound();
+ document.getElementById("viewChemist").style.display="none";
+ document.getElementById("viewCustomer").style.display="block";
+ try{var u=new URL(window.location.href);u.searchParams.delete("chemist");window.history.replaceState(null,"",u.toString())}catch(e){}
+ renderNav();renderAll();window.scrollTo(0,0);
+}
+
+/* ---------- Navigation ---------- */
 function goCust(p){state.custPage=p;["home","cart","orders","refill","profile"].forEach(function(x){document.getElementById("c-"+x).classList.toggle("on",x===p)});renderNav();renderAll();window.scrollTo(0,0)}
 function goChem(p){state.chemPage=p;["orders","reminders","customers","stock"].forEach(function(x){document.getElementById("k-"+x).classList.toggle("on",x===p)});renderNav();renderAll();window.scrollTo(0,0)}
 function cartCount(){return Object.values(state.cart).reduce(function(a,b){return a+b},0)}
@@ -315,17 +358,16 @@ function newCount(){return state.orders.filter(function(o){return o.status==="Ne
 function renderNav(){
  var n=document.getElementById("bottomNav");
  if(state.role==="customer"){
+  n.style.gridTemplateColumns="repeat(5,1fr)";
   var items=[["home","🏠","Home"],["cart","🛒","Cart"],["orders","📦","My Orders"],["refill","⏰","Refill"],["profile","👤","Profile"]];
   n.innerHTML=items.map(function(i){var badge=i[0]==="cart"&&cartCount()?'<span class="dot">'+cartCount()+'</span>':"";
    return '<button class="'+(state.custPage===i[0]?"on":"")+'" onclick="goCust(\''+i[0]+'\')">'+badge+'<span>'+i[1]+'</span>'+i[2]+'</button>'}).join("");
  }else{
-  var items2=[["orders","📋","Orders"],["reminders","🔔","Reminders"],["customers","👥","Customers"],["stock","📦","Stock"]];
   n.style.gridTemplateColumns="repeat(4,1fr)";
+  var items2=[["orders","📋","Orders"],["reminders","🔔","Reminders"],["customers","👥","Customers"],["stock","📦","Stock"]];
   n.innerHTML=items2.map(function(i){var badge=i[0]==="orders"&&newCount()?'<span class="dot">'+newCount()+'</span>':"";
    return '<button class="'+(state.chemPage===i[0]?"on":"")+'" onclick="goChem(\''+i[0]+'\')">'+badge+'<span>'+i[1]+'</span>'+i[2]+'</button>'}).join("");
-  return;
  }
- n.style.gridTemplateColumns="repeat(5,1fr)";
 }
 
 /* ---------- Customer: medicines & cart ---------- */
@@ -341,7 +383,7 @@ function renderMeds(){
    qty?'<div class="qty"><button onclick="chgQty('+m.id+',-1)">−</button><b>'+qty+'</b><button onclick="chgQty('+m.id+',1)">+</button></div>'
       :'<button class="btn" onclick="chgQty('+m.id+',1)">Add +</button>';
   return '<div class="med"><div class="ic">'+m.icon+'</div><div class="inf"><b>'+esc(m.name)+'</b><small>'+esc(m.sub)+'</small><div class="price">'+money(m.price)+'</div></div>'+ctrl+'</div>';
- }).join(""):'<div class="empty">Ye dawa nahi mili. WhatsApp par poochhein — <a href="https://wa.me/'+WA+'" target="_blank">+91 89293 06090</a></div>';
+ }).join(""):'<div class="empty">This medicine was not found. Ask us on WhatsApp — <a href="https://wa.me/'+WA+'" target="_blank">+91 89293 06090</a></div>';
 }
 function chgQty(id,d){state.cart[id]=(state.cart[id]||0)+d;if(state.cart[id]<=0)delete state.cart[id];save("rp_cart",state.cart);renderMeds();renderCart();renderNav()}
 function cartItems(){return Object.keys(state.cart).map(function(id){var m=MEDS.find(function(x){return x.id==id});return m?{id:m.id,name:m.name,price:m.price,qty:state.cart[id]}:null}).filter(Boolean)}
@@ -349,67 +391,76 @@ function cartTotal(){return cartItems().reduce(function(a,i){return a+i.price*i.
 function setFulfil(f){state.fulfil=f;document.getElementById("segDel").classList.toggle("on",f==="Delivery");document.getElementById("segPick").classList.toggle("on",f==="Pickup");renderCart()}
 function renderCart(){
  var items=cartItems(),box=document.getElementById("cartList");
- if(!items.length&&!state.rxData){box.innerHTML='<div class="empty">🛒 Cart khali hai.<br>Home se dawa add karein ya prescription upload karein.</div>'}
+ if(!items.length&&!state.rxData){box.innerHTML='<div class="empty">🛒 Your cart is empty.<br>Add medicines from Home or upload a prescription.</div>'}
  else{
   box.innerHTML=items.map(function(i){return '<div class="med"><div class="ic">💊</div><div class="inf"><b>'+esc(i.name)+'</b><small>'+money(i.price)+' × '+i.qty+'</small></div><div class="qty"><button onclick="chgQty('+i.id+',-1)">−</button><b>'+i.qty+'</b><button onclick="chgQty('+i.id+',1)">+</button></div></div>'}).join("")
-   +(state.rxData?'<div class="card">📷 <b>Prescription lagi hai</b><p class="mut">Dukaan parchi dekh kar bill banayegi.</p><img src="'+state.rxData+'" style="width:100%;border-radius:13px"></div>':"");
+   +(state.rxData?'<div class="card">📷 <b>Prescription attached</b><p class="mut">The store will check your prescription and prepare the bill.</p><img src="'+state.rxData+'" style="width:100%;border-radius:13px"></div>':"");
  }
  var del=state.fulfil==="Delivery"?(cartTotal()>=299||cartTotal()===0?0:30):0;
  document.getElementById("cartTotal").innerHTML='<b>Bill Summary</b><table>'
-  +'<tr><td>Dawa ka kul</td><td style="text-align:right">'+money(cartTotal())+'</td></tr>'
-  +'<tr><td>Delivery '+(del===0&&state.fulfil==="Delivery"?"(₹299+ par muft)":"")+'</td><td style="text-align:right">'+(state.fulfil==="Pickup"?"Pickup":money(del))+'</td></tr>'
-  +'<tr><td><b>Kul (lagbhag)</b></td><td style="text-align:right"><b>'+money(cartTotal()+del)+'</b></td></tr></table>'
-  +'<p class="mut">Final bill dukaan confirm karegi.</p>';
- if(state.customer){document.getElementById("coName").value=state.customer.name;document.getElementById("coMobile").value=state.customer.mobile}
+  +'<tr><td>Medicines total</td><td style="text-align:right">'+money(cartTotal())+'</td></tr>'
+  +'<tr><td>Delivery '+(del===0&&state.fulfil==="Delivery"?"(free above ₹299)":"")+'</td><td style="text-align:right">'+(state.fulfil==="Pickup"?"Pickup":money(del))+'</td></tr>'
+  +'<tr><td><b>Total (approx.)</b></td><td style="text-align:right"><b>'+money(cartTotal()+del)+'</b></td></tr></table>'
+  +'<p class="mut">The store will confirm the final bill.</p>';
+ if(state.customer){
+  document.getElementById("coName").value=state.customer.name||"";
+  document.getElementById("coMobile").value=state.customer.mobile||"";
+  var addrBox=document.getElementById("coAddr");
+  if(!addrBox.value&&state.customer.address)addrBox.value=state.customer.address;
+ }
 }
 function onRx(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
  r.onload=function(){state.rxData=r.result;var p=document.getElementById("rxPreview");p.src=r.result;p.style.display="block";
-  toast("Prescription lag gayi ✅ Ab Cart me jaakar order karein");renderCart()};
+  toast("Prescription attached ✅ Now go to Cart to place your order");renderCart()};
  r.readAsDataURL(f)}
 function repeatLast(){
- var mine=myOrders();if(!mine.length){toast("Pehla order abhi nahi hai");return}
+ var mine=myOrders();if(!mine.length){toast("No previous order yet");return}
  mine[0].items.forEach(function(i){var m=MEDS.find(function(x){return x.name===i.name});if(m)state.cart[m.id]=(state.cart[m.id]||0)+i.qty});
- save("rp_cart",state.cart);toast("Purana order cart me aa gaya ✅");goCust("cart");
+ save("rp_cart",state.cart);toast("Your last order is in the cart ✅");goCust("cart");
 }
 function selectedPay(){var r=document.querySelector('input[name="pay"]:checked');return r?r.value:"UPI on Delivery"}
 function placeOrder(){
  var name=document.getElementById("coName").value.trim(),mob=document.getElementById("coMobile").value.trim(),
      addr=document.getElementById("coAddr").value.trim(),note=document.getElementById("coNote").value.trim();
- if(!cartItems().length&&!state.rxData){toast("Pehle dawa add karein ya prescription upload karein");return}
- if(name.length<2){toast("Apna naam daliye");return}
- if(!/^[6-9]\d{9}$/.test(mob)){toast("Sahi 10 digit mobile number daliye");return}
- if(state.fulfil==="Delivery"&&addr.length<8){toast("Delivery ka poora address daliye");return}
- if(!state.customer){state.customer={name:name,mobile:mob};save("rp_customer",state.customer)}
+ if(!cartItems().length&&!state.rxData){toast("Please add a medicine or upload a prescription first");return}
+ if(name.length<2){toast("Please enter your name");return}
+ if(!/^[6-9]\d{9}$/.test(mob)){toast("Please enter a valid 10-digit mobile number");return}
+ if(state.fulfil==="Delivery"&&addr.length<8){toast("Please enter your full delivery address");return}
+ state.customer={name:name,mobile:mob,address:addr||(state.customer?state.customer.address||"":"")};
+ save("rp_customer",state.customer);
  var del=state.fulfil==="Delivery"?(cartTotal()>=299?0:30):0;
  var order={id:4102+state.orders.length,name:name,mobile:mob,items:cartItems(),total:cartTotal()+del,bill:null,
-  payment:selectedPay(),fulfil:state.fulfil,address:addr,status:"New",time:Date.now(),rx:state.rxData,note:note};
+  payment:selectedPay(),payStatus:"Pending",fulfil:state.fulfil,address:addr,status:"New",time:Date.now(),rx:state.rxData,note:note};
  state.orders.unshift(order);save("rp_orders",state.orders);
  state.cart={};state.rxData=null;save("rp_cart",state.cart);
  document.getElementById("rxPreview").style.display="none";
- toast("Order mil gaya ✅ Royal Pharmacy jald confirm karegi");
+ toast("Order received ✅ Royal Pharmacy will confirm shortly");
  goCust("orders");
 }
 function orderOnWhatsApp(){
  var items=cartItems(),lines=items.map(function(i){return "• "+i.name+" × "+i.qty+" — "+money(i.price*i.qty)});
- var msg="Namaste Royal Pharmacy, mera order:\n"+(lines.join("\n")||"Prescription bhej raha/rahi hoon")
-  +"\nKul lagbhag: "+money(cartTotal())+"\nPayment: "+selectedPay()+"\n"+state.fulfil;
+ var msg="Hello Royal Pharmacy, my order:\n"+(lines.join("\n")||"I am sending my prescription")
+  +"\nApprox. total: "+money(cartTotal())+"\nPayment: "+selectedPay()+"\n"+state.fulfil;
  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
 }
 
 /* ---------- Orders & history ---------- */
 var STEPS=["New","Accepted","Packed","Dispatched","Delivered"];
-var STEP_LABEL={New:"Order Mila",Accepted:"Accept Hua",Packed:"Pack Hua",Dispatched:"Dispatch",Delivered:"Mil Gaya"};
+var STEP_LABEL={New:"Order Received",Accepted:"Accepted",Packed:"Packed",Dispatched:"Dispatched",Delivered:"Delivered"};
 function tracker(status){var idx=STEPS.indexOf(status);
  return '<div class="track">'+STEPS.map(function(s,i){return '<div class="step '+(i<=idx?"done":"")+'"><i>'+(i<=idx?"✓":i+1)+'</i>'+STEP_LABEL[s]+'</div>'}).join("")+"</div>"}
 function statusBadge(s){var c=s==="New"?"new":s==="Delivered"?"ok":s==="Dispatched"?"blue":"warn";return '<span class="badge '+c+'">'+STEP_LABEL[s]+'</span>'}
+function payBadge(o){return o.payStatus==="Paid"
+ ?'<span class="badge ok">✔ Paid</span>'
+ :'<span class="badge warn">⏳ Pending Amount</span>'}
 function myOrders(){if(!state.customer)return state.orders.slice();
  return state.orders.filter(function(o){return o.mobile===state.customer.mobile})}
 function orderCard(o,chemist){
  var items=o.items.length?'<ul class="items">'+o.items.map(function(i){return "<li>"+esc(i.name)+" × "+i.qty+" — "+money(i.price*i.qty)+"</li>"}).join("")+"</ul>"
-   :'<p class="mut">📷 Prescription se order — parchi dekh kar bill banega.</p>';
- var amt=o.bill!=null?money(o.bill):money(o.total)+" (lagbhag)";
- var head='<div class="top"><div><b>Order #'+o.id+(chemist?" • "+esc(o.name):"")+'</b><div class="mut">'+new Date(o.time).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+' • '+esc(o.fulfil)+'</div></div>'+statusBadge(o.status)+'</div>';
- var meta='<p class="mut" style="margin:6px 0">💳 '+esc(o.payment)+' • Kul: <b>'+amt+'</b>'+(o.bill!=null?' • <span class="badge warn">Bill Confirm</span>':"")
+   :'<p class="mut">📷 Prescription order — the bill will be prepared after checking the prescription.</p>';
+ var amt=o.bill!=null?money(o.bill):money(o.total)+" (approx.)";
+ var head='<div class="top"><div><b>Order #'+o.id+(chemist?" • "+esc(o.name):"")+'</b><div class="mut">'+new Date(o.time).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+' • '+esc(o.fulfil)+'</div></div><div style="text-align:right">'+statusBadge(o.status)+'<div style="margin-top:5px">'+payBadge(o)+'</div></div></div>';
+ var meta='<p class="mut" style="margin:6px 0">💳 '+esc(o.payment)+' • Total: <b>'+amt+'</b>'+(o.bill!=null?' • <span class="badge blue">Bill Confirmed</span>':"")
    +(chemist?'<br>📱 '+esc(o.mobile)+(o.address?'<br>🏠 '+esc(o.address):""):"")+(o.note?'<br>📝 '+esc(o.note):"")+'</p>';
  var actions="";
  if(chemist){
@@ -421,120 +472,146 @@ function orderCard(o,chemist){
    +(o.status==="Packed"?'<button class="btn blue" onclick="setStatus('+o.id+',\'Dispatched\')">🚚 Dispatch</button>':"")
    +(o.status==="Dispatched"?'<button class="btn green" onclick="setStatus('+o.id+',\'Delivered\')">✔ Delivered</button>':"")
    +'</div>'
-   +(o.status==="Dispatched"?'<a class="btn wa" style="display:block;text-align:center;text-decoration:none;margin-top:9px" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Namaste "+o.name+" ji, aapka Royal Pharmacy order #"+o.id+" dispatch ho gaya hai. Bill: "+amt+". Payment: "+o.payment+". Dhanyavaad!")+'">WhatsApp se Customer ko Batayein</a>':"");
+   +'<div class="seg" style="margin-top:10px">'
+   +'<button class="'+(o.payStatus==="Paid"?"on":"")+'" onclick="setPayStatus('+o.id+',\'Paid\')">✔ Paid</button>'
+   +'<button class="'+(o.payStatus==="Pending"?"on":"")+'" onclick="setPayStatus('+o.id+',\'Pending\')">⏳ Pending Amount</button>'
+   +'</div>'
+   +(o.status==="Dispatched"?'<a class="btn wa" style="display:block;text-align:center;text-decoration:none;margin-top:9px" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Hello "+o.name+", your Royal Pharmacy order #"+o.id+" has been dispatched. Bill: "+amt+". Payment: "+o.payment+" ("+(o.payStatus==="Paid"?"Paid":"Pending Amount")+"). Thank you!")+'">Notify Customer on WhatsApp</a>':"");
  }else{
-  actions='<div class="row"><a class="btn wa" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Namaste Royal Pharmacy, mere order #"+o.id+" ke baare me poochhna hai.")+'">WhatsApp</a>'
+  actions='<div class="row"><a class="btn wa" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Hello Royal Pharmacy, I want to ask about my order #"+o.id+".")+'">WhatsApp</a>'
    +'<a class="btn light" style="text-align:center;text-decoration:none" href="tel:+918929306090">📞 Call Store</a></div>';
  }
  return '<div class="order">'+head+items+meta+tracker(o.status)+actions+'</div>';
 }
 function renderHistory(){
  var list=myOrders(),box=document.getElementById("historyList");
- if(!state.customer)box.innerHTML='<div class="alertbox"><b>Login karein</b> — order history aapke mobile number se dikhegi. <button class="btn" style="margin-top:9px" onclick="openModal(\'loginModal\')">Login</button></div>';
+ if(!state.customer)box.innerHTML='<div class="alertbox"><b>Please login</b> — your order history is linked to your mobile number. <button class="btn" style="margin-top:9px" onclick="openLogin()">Login</button></div>';
  else box.innerHTML="";
  box.innerHTML+=list.length?list.map(function(o){return orderCard(o,false)}).join("")
-  :'<div class="empty">Abhi koi order nahi hai.<br>Home se pehla order karein.</div>';
+  :'<div class="empty">No orders yet.<br>Place your first order from Home.</div>';
 }
 function renderDispatchBanner(){
  var b=document.getElementById("dispatchBanner");
  var d=myOrders().find(function(o){return o.status==="Dispatched"});
- if(d&&state.role==="customer"){b.className="show";b.innerHTML='<b style="font-size:18px">🚚 Aapka order dispatch ho gaya!</b><p style="margin:6px 0">Order #'+d.id+' nikal chuka hai, jald aapke paas pahunchega. Payment: '+esc(d.payment)+' • Bill: '+money(d.bill!=null?d.bill:d.total)+'</p><button class="btn green" onclick="goCust(\'orders\')">Order Dekhein</button>'}
+ if(d&&state.role==="customer"){b.className="show";b.innerHTML='<b style="font-size:18px">🚚 Your order has been dispatched!</b><p style="margin:6px 0">Order #'+d.id+' is on its way and will reach you soon. Payment: '+esc(d.payment)+' • Bill: '+money(d.bill!=null?d.bill:d.total)+' • '+(d.payStatus==="Paid"?"Paid ✔":"Pending Amount ⏳")+'</p><button class="btn green" onclick="goCust(\'orders\')">View Order</button>'}
  else{b.className="";b.innerHTML=""}
 }
 
 /* ---------- Login / profile / refill ---------- */
-function doLogin(){
- var name=document.getElementById("liName").value.trim(),mob=document.getElementById("liMobile").value.trim();
- if(name.length<2){toast("Naam daliye");return}
- if(!/^[6-9]\d{9}$/.test(mob)){toast("Sahi 10 digit mobile daliye");return}
- state.customer={name:name,mobile:mob};save("rp_customer",state.customer);
- closeModal("loginModal");toast("Login ho gaya ✅ Namaste "+name);renderAll();
+function openLogin(){
+ if(state.customer){
+  document.getElementById("liName").value=state.customer.name||"";
+  document.getElementById("liMobile").value=state.customer.mobile||"";
+  document.getElementById("liAddr").value=state.customer.address||"";
+ }
+ openModal("loginModal");
 }
-function logout(){state.customer=null;localStorage.removeItem("rp_customer");toast("Logout ho gaya");renderAll()}
+function doLogin(){
+ var name=document.getElementById("liName").value.trim(),mob=document.getElementById("liMobile").value.trim(),
+     addr=document.getElementById("liAddr").value.trim();
+ if(name.length<2){toast("Please enter your name");return}
+ if(!/^[6-9]\d{9}$/.test(mob)){toast("Please enter a valid 10-digit mobile number");return}
+ if(addr.length<8){toast("Please enter your full address");return}
+ state.customer={name:name,mobile:mob,address:addr};save("rp_customer",state.customer);
+ document.getElementById("coAddr").value=addr;
+ closeModal("loginModal");toast("Logged in ✅ Welcome, "+name);renderAll();
+}
+function logout(){state.customer=null;localStorage.removeItem("rp_customer");toast("Logged out");renderAll()}
 function renderProfile(){
  var box=document.getElementById("profileBox");
- document.getElementById("helloTxt").textContent=state.customer
-  ?"Namaste "+state.customer.name+" ji 🙏 Dawai ghar baithe mangwayein."
-  :"Dawai ghar baithe mangwayein — prescription bhejein ya dawa search karein.";
+ document.getElementById("helloHead").textContent=state.customer?"Welcome, "+state.customer.name+" 🙏":"Welcome 🙏";
+ document.getElementById("helloTxt").textContent="Order medicines from home — upload your prescription or search for a medicine.";
  if(state.customer){
-  box.innerHTML='<div class="card"><b style="font-size:19px">'+esc(state.customer.name)+'</b><p class="mut">📱 +91 '+esc(state.customer.mobile)+'<br>Kul order: '+myOrders().length+'</p>'
-   +'<div class="row"><button class="btn light" onclick="goCust(\'orders\')">Order History</button><button class="btn grey" onclick="logout()">Logout</button></div></div>';
+  box.innerHTML='<div class="card"><b style="font-size:19px">'+esc(state.customer.name)+'</b>'
+   +'<p class="mut">📱 +91 '+esc(state.customer.mobile)+'<br>🏠 '+esc(state.customer.address||"Address not added")+'<br>Total orders: '+myOrders().length+'</p>'
+   +'<div class="row"><button class="btn light" onclick="goCust(\'orders\')">Order History</button>'
+   +'<button class="btn light" onclick="openLogin()">Edit Details</button>'
+   +'<button class="btn grey" onclick="logout()">Logout</button></div></div>';
  }else{
-  box.innerHTML='<div class="card"><b>Login karein</b><p class="mut">Naam aur mobile se login karein — order history, refill reminder aur repeat order aasan hoga.</p><button class="bigbtn" onclick="openModal(\'loginModal\')">👤 Customer Login</button></div>';
+  box.innerHTML='<div class="card"><b>Please login</b><p class="mut">Login with your name, mobile number and address — order history, refill reminders and repeat orders become easy.</p><button class="bigbtn" onclick="openLogin()">👤 Customer Login</button></div>';
  }
 }
 function saveRefill(){
  var med=document.getElementById("rfMed").value.trim(),days=document.getElementById("rfDays").value,date=document.getElementById("rfDate").value;
- if(!med){toast("Dawa ka naam daliye");return}
+ if(!med){toast("Please enter the medicine name");return}
  if(!date){var d=new Date();d.setDate(d.getDate()+Number(days));date=d.toISOString().slice(0,10)}
  state.refills.unshift({med:med,days:days,date:date,name:state.customer?state.customer.name:"Customer",mobile:state.customer?state.customer.mobile:""});
- save("rp_refills",state.refills);toast("Refill reminder set ho gaya ✅");renderAll();
+ save("rp_refills",state.refills);toast("Refill reminder set ✅");renderAll();
 }
 function renderRefills(){
  var html=state.refills.length?state.refills.map(function(r){
-  return '<div class="card"><b>💊 '+esc(r.med)+'</b><p class="mut">Har '+esc(r.days)+' din • Agli date: '+esc(r.date)+'</p>'
-   +'<a class="btn wa" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Namaste Royal Pharmacy, meri refill dawa chahiye: "+r.med)+ '">WhatsApp par Refill Mangwayein</a></div>'}).join("")
-  :'<div class="empty">Abhi koi refill reminder nahi hai.</div>';
+  return '<div class="card"><b>💊 '+esc(r.med)+'</b><p class="mut">Every '+esc(r.days)+' days • Next date: '+esc(r.date)+'</p>'
+   +'<a class="btn wa" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Hello Royal Pharmacy, I need my refill medicine: "+r.med)+ '">Order Refill on WhatsApp</a></div>'}).join("")
+  :'<div class="empty">No refill reminders yet.</div>';
  document.getElementById("refillList").innerHTML=html;
- var due=[{name:"Sunita Sharma",med:"Metformin 500mg",when:"Aaj due"},{name:"Ramesh Gupta",med:"Telmisartan 40mg",when:"Kal due"}]
+ var due=[{name:"Sunita Sharma",med:"Metformin 500mg",when:"Due today"},{name:"Ramesh Gupta",med:"Telmisartan 40mg",when:"Due tomorrow"}]
   .concat(state.refills.map(function(r){return{name:r.name,med:r.med,when:"Date: "+r.date}}));
- document.getElementById("chemReminders").innerHTML='<div class="alertbox"><b>🔔 '+due.length+' repeat refills due hain</b></div>'
+ document.getElementById("chemReminders").innerHTML='<div class="alertbox"><b>🔔 '+due.length+' repeat refills are due</b></div>'
   +due.map(function(r){return '<div class="card"><b>'+esc(r.name)+'</b><p class="mut">💊 '+esc(r.med)+' • '+esc(r.when)+'</p>'
-   +'<a class="btn wa" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Namaste "+r.name+" ji, Royal Pharmacy se reminder — aapki "+r.med+" refill ka samay ho gaya hai. Order karein?")+'">WhatsApp Reminder Bhejein</a></div>'}).join("");
+   +'<a class="btn wa" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Hello "+r.name+", this is a reminder from Royal Pharmacy — your "+r.med+" refill is due. Would you like to order?")+'">Send WhatsApp Reminder</a></div>'}).join("");
 }
 
 /* ---------- Chemist ---------- */
 function setFilter(f,btn){state.filter=f;Array.prototype.forEach.call(document.querySelectorAll("#orderFilter button"),function(b){b.classList.remove("on")});btn.classList.add("on");renderChemOrders()}
+function orderAmount(o){return o.bill!=null?o.bill:o.total}
 function renderChemOrders(){
  var today=new Date().toDateString();
  document.getElementById("stNew").textContent=newCount();
- document.getElementById("stPending").textContent=state.orders.filter(function(o){return o.bill==null&&o.status!=="Delivered"}).length;
+ document.getElementById("stPending").textContent=money(state.orders.filter(function(o){return o.payStatus==="Pending"})
+   .reduce(function(a,o){return a+orderAmount(o)},0));
  document.getElementById("stSales").textContent=money(state.orders.filter(function(o){return new Date(o.time).toDateString()===today})
-   .reduce(function(a,o){return a+(o.bill!=null?o.bill:o.total)},0));
+   .reduce(function(a,o){return a+orderAmount(o)},0));
  var list=state.orders.filter(function(o){return state.filter==="All"||o.status===state.filter});
  document.getElementById("chemOrders").innerHTML=list.length?list.map(function(o){return orderCard(o,true)}).join("")
-  :'<div class="empty">Is halat me koi order nahi hai.</div>';
+  :'<div class="empty">No orders in this state.</div>';
  renderAlert();
 }
 function setStatus(id,status){
  var o=state.orders.find(function(x){return x.id===id});if(!o)return;
  o.status=status;save("rp_orders",state.orders);
- if(status==="Accepted"){state.alertMuted=false;toast("Order #"+id+" accept ho gaya ✅ Alert band")}
- if(status==="Dispatched")toast("Order #"+id+" dispatch 🚚 Customer ko notification gaya");
+ if(status==="Accepted"){state.alertMuted=false;toast("Order #"+id+" accepted ✅ Alert stopped")}
+ if(status==="Dispatched")toast("Order #"+id+" dispatched 🚚 Customer notified");
  if(status==="Delivered")toast("Order #"+id+" delivered ✔");
  renderAll();
 }
+function setPayStatus(id,payStatus){
+ var o=state.orders.find(function(x){return x.id===id});if(!o)return;
+ o.payStatus=payStatus;save("rp_orders",state.orders);
+ toast("Order #"+id+" marked "+(payStatus==="Paid"?"Paid ✔":"Pending Amount ⏳"));
+ renderAll();
+}
 function viewRx(id){var o=state.orders.find(function(x){return x.id===id});
- document.getElementById("rxModalBody").innerHTML=o&&o.rx?'<img src="'+o.rx+'" alt="Prescription"><p class="mut">Schedule H/H1 dawa prescription verify karke hi dein.</p>'
-  :'<p class="mut">Is order me prescription photo nahi hai.</p>';
+ document.getElementById("rxModalBody").innerHTML=o&&o.rx?'<img src="'+o.rx+'" alt="Prescription"><p class="mut">Verify the prescription before giving Schedule H/H1 medicines.</p>'
+  :'<p class="mut">No prescription photo was attached to this order.</p>';
  openModal("rxModal")}
 function openBill(id){state.billOrderId=id;var o=state.orders.find(function(x){return x.id===id});
  document.getElementById("billAmt").value=o?Math.round(o.total):"";openModal("billModal")}
 function confirmBill(){var amt=Number(document.getElementById("billAmt").value);
- if(!(amt>0)){toast("Sahi bill rakam daliye");return}
+ if(!(amt>0)){toast("Please enter a valid bill amount");return}
  var o=state.orders.find(function(x){return x.id===state.billOrderId});if(o){o.bill=amt;save("rp_orders",state.orders)}
- closeModal("billModal");toast("Bill confirm ho gaya ✅ Customer ko dikhega");renderAll()}
+ closeModal("billModal");toast("Bill confirmed ✅ The customer can see it now");renderAll()}
 function renderCustomers(){
- document.getElementById("khataList").innerHTML='<table><tr><th>Customer</th><th>Udhar</th><th>Din</th><th></th></tr>'
-  +state.khata.map(function(k,i){return '<tr><td>'+esc(k.name)+'</td><td>'+money(k.amt)+'</td><td>'+k.days+' din</td><td><button class="btn light" onclick="clearKhata('+i+')">Paid</button></td></tr>'}).join("")+"</table>"
-  +'<p class="mut">Kul udhar: <b>'+money(state.khata.reduce(function(a,k){return a+k.amt},0))+'</b></p>';
+ var paid=state.orders.filter(function(o){return o.payStatus==="Paid"});
+ var pending=state.orders.filter(function(o){return o.payStatus==="Pending"});
+ document.getElementById("paySummary").innerHTML='<table>'
+  +'<tr><td>✔ Paid ('+paid.length+' orders)</td><td style="text-align:right"><b>'+money(paid.reduce(function(a,o){return a+orderAmount(o)},0))+'</b></td></tr>'
+  +'<tr><td>⏳ Pending Amount ('+pending.length+' orders)</td><td style="text-align:right"><b>'+money(pending.reduce(function(a,o){return a+orderAmount(o)},0))+'</b></td></tr></table>'
+  +(pending.length?pending.map(function(o){return '<div class="order"><div class="top"><div><b>Order #'+o.id+' • '+esc(o.name)+'</b><div class="mut">'+esc(o.payment)+' • '+STEP_LABEL[o.status]+'</div></div>'+payBadge(o)+'</div>'
+    +'<p class="mut" style="margin:6px 0">Amount: <b>'+money(orderAmount(o))+'</b></p>'
+    +'<button class="btn green" style="width:100%" onclick="setPayStatus('+o.id+',\'Paid\')">✔ Mark Paid</button></div>'}).join("")
+   :'<p class="mut">No pending amount. All orders are paid ✔</p>');
  var seen={},rows=[];
  state.orders.forEach(function(o){if(!seen[o.mobile]){seen[o.mobile]=1;rows.push(o)}});
- document.getElementById("custList").innerHTML=rows.length?'<table><tr><th>Customer</th><th>Mobile</th><th>Aakhri Order</th></tr>'
-  +rows.map(function(o){return '<tr><td>'+esc(o.name)+'</td><td>'+esc(o.mobile)+'</td><td>#'+o.id+' • '+STEP_LABEL[o.status]+'</td></tr>'}).join("")+"</table>"
-  :'<p class="mut">Abhi customer nahi hain.</p>';
+ document.getElementById("custList").innerHTML=rows.length?'<table><tr><th>Customer</th><th>Mobile</th><th>Last Order</th><th>Payment</th></tr>'
+  +rows.map(function(o){return '<tr><td>'+esc(o.name)+'</td><td>'+esc(o.mobile)+'</td><td>#'+o.id+' • '+STEP_LABEL[o.status]+'</td><td>'+payBadge(o)+'</td></tr>'}).join("")+"</table>"
+  :'<p class="mut">No customers yet.</p>';
 }
-function addKhata(){var name=document.getElementById("khName").value.trim(),amt=Number(document.getElementById("khAmt").value);
- if(!name||!(amt>0)){toast("Naam aur rakam daliye");return}
- state.khata.unshift({name:name,amt:amt,days:0});save("rp_khata",state.khata);
- document.getElementById("khName").value="";document.getElementById("khAmt").value="";toast("Udhar khate me jud gaya");renderCustomers()}
-function clearKhata(i){state.khata.splice(i,1);save("rp_khata",state.khata);toast("Payment mil gaya ✔");renderCustomers()}
 function renderStock(){
  document.getElementById("stockList").innerHTML=MEDS.map(function(m){
   return '<div class="med"><div class="ic">'+m.icon+'</div><div class="inf"><b>'+esc(m.name)+'</b><small>'+money(m.price)+' • '+(inStock(m.id)?"In Stock":"Out of Stock")+'</small></div>'
    +'<label class="switch"><input type="checkbox" '+(inStock(m.id)?"checked":"")+' onchange="toggleStock('+m.id+',this.checked)"><span class="slider"></span></label></div>'}).join("");
 }
-function toggleStock(id,on){state.stock[id]=on;save("rp_stock",state.stock);renderStock();renderMeds();toast(on?"Dawa In Stock ho gayi":"Dawa Out of Stock ho gayi")}
+function toggleStock(id,on){state.stock[id]=on;save("rp_stock",state.stock);renderStock();renderMeds();toast(on?"Medicine is now In Stock":"Medicine is now Out of Stock")}
 
 /* ---------- Ringing order alert ---------- */
 var audioCtx=null,beepTimer=null;
@@ -549,15 +626,15 @@ function beep(){try{
 function startAlert(){stopAlertSound();
  if(state.role==="chemist"&&newCount()>0&&!state.alertMuted){beep();beepTimer=setInterval(beep,1400)}}
 function stopAlertSound(){if(beepTimer){clearInterval(beepTimer);beepTimer=null}}
-function muteAlert(){state.alertMuted=true;stopAlertSound();renderAlert();toast("Alert ki awaaz band — banner order accept hone tak rahega")}
+function muteAlert(){state.alertMuted=true;stopAlertSound();renderAlert();toast("Alert sound muted — the banner stays until the order is accepted")}
 function renderAlert(){
  var b=document.getElementById("orderAlert"),n=newCount();
  if(state.role==="chemist"&&n>0){
   b.className="show";
-  b.innerHTML='<b style="font-size:19px">🔔 NAYA ORDER AAYA HAI! ('+n+')</b>'
-   +'<p style="margin:6px 0">Order accept karne tak ye alert bajta rahega.</p>'
-   +'<div class="row"><button class="btn" style="background:#fff;color:#d93b3b" onclick="goChem(\'orders\')">Order Dekhein / Accept Karein</button>'
-   +'<button class="btn grey" onclick="muteAlert()">🔇 Awaaz Band</button></div>';
+  b.innerHTML='<b style="font-size:19px">🔔 NEW ORDER RECEIVED! ('+n+')</b>'
+   +'<p style="margin:6px 0">This alert will keep ringing until the order is accepted.</p>'
+   +'<div class="row"><button class="btn" style="background:#fff;color:#d93b3b" onclick="goChem(\'orders\')">View / Accept Order</button>'
+   +'<button class="btn grey" onclick="muteAlert()">🔇 Mute Sound</button></div>';
   if(!beepTimer&&!state.alertMuted)startAlert();
  }else{b.className="";b.innerHTML="";stopAlertSound()}
 }
@@ -566,6 +643,7 @@ document.addEventListener("click",function(){if(state.role==="chemist"&&newCount
 function renderAll(){renderCats();renderMeds();renderCart();renderHistory();renderProfile();renderRefills();
  renderChemOrders();renderCustomers();renderStock();renderDispatchBanner();renderNav()}
 renderAll();
+if(chemistRoute()){renderPinPad();openModal("pinModal")}
 </script>
 </body>
 </html>
